@@ -33,7 +33,7 @@ export default async function SectionPage({ params }: { params: Promise<{ sectio
       key={item.slug}
       offering={item}
       aboveFold={section === "transformers" && index === 0}
-      showDateInquiry={section === "transformers" && (item.slug === "bumblebee" || item.slug === "optimus-prime") && item.availability !== "unavailable"}
+      catalogDateInquiry={section === "transformers" && item.availability !== "unavailable" && (item.slug === "bumblebee" || item.slug === "optimus-prime") ? item.slug : undefined}
     />
   ))}</div>{info.kind === "package" && <PackageComparison packages={offerings} />}</section>
     {section === "transformers" && <><TransformerVideo /><TransformerReview storyKey="yard-party" /></>}

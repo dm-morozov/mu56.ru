@@ -102,7 +102,12 @@ export function LeadDialog({ catalog, onSubmissionStateChange }: { catalog: Book
       // This runs before the draft-entry effect below replaces a different CTA.
       // On the same entry, rendered state already is the restored composition.
       const restoring = resumeBookingDraft(draftEntry.current, bookingDraftKey(selection, window.location.pathname));
-      journey.current?.open({ program: selection.offering || "unknown", hero: selection.character || "unknown", details: !!(selection.offering || selection.character || selection.tariff || selection.addons?.length) }, restoring ? journeyContext : undefined);
+      journey.current?.open({
+        program: selection.offering || "unknown",
+        hero: selection.character || "unknown",
+        details: !!(selection.offering || selection.character || selection.tariff || selection.addons?.length),
+        ...(selection.catalogDateInquiry && { catalog_date_inquiry: selection.catalogDateInquiry }),
+      }, restoring ? journeyContext : undefined);
     }
     else journey.current?.close("close");
   }, [selection.open]);
