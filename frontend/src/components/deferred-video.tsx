@@ -2,11 +2,11 @@
 
 import { useEffect, useRef, useState } from "react";
 
-// The native player remains usable; only its decorative poster is deferred.
-export function DeferredVideo({ src, poster, label }: { src: string; poster: string; label: string }) {
+export function DeferredVideo({ src, poster, label, eagerPoster = false }: { src: string; poster: string; label: string; eagerPoster?: boolean }) {
   const player = useRef<HTMLVideoElement>(null);
   const [showPoster, setShowPoster] = useState(false);
   useEffect(() => {
+    if (eagerPoster) return;
     if (!("IntersectionObserver" in window)) {
       setShowPoster(true);
       return;
@@ -19,8 +19,8 @@ export function DeferredVideo({ src, poster, label }: { src: string; poster: str
     }, { rootMargin: "400px" });
     if (player.current) observer.observe(player.current);
     return () => observer.disconnect();
-  }, []);
-  return <video ref={player} controls playsInline preload="none" poster={showPoster ? poster : undefined} aria-label={label}>
+  }, [eagerPoster]);
+  return <video ref={player} controls playsInline preload="none" poster={eagerPoster || showPoster ? poster : undefined} aria-label={label}>
     <source src={src} type="video/mp4" />
     Ваш браузер не поддерживает видео. <a href={src}>Открыть запись праздника</a>.
   </video>;
