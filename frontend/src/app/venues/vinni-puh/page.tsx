@@ -63,6 +63,9 @@ export default async function VinniPuhPage() {
         {packages.map(offering => <PackageCard key={offering.slug} offering={offering} offerings={offerings} />)}
       </div>
       <p className={styles.note}>Возможность выбранных шоу в помещении согласуем с площадкой заранее.</p>
+      <p className={styles.lead}>
+        Ребёнок хочет встретить Бамблби или Оптимуса? <Link className="text-link" href="/transformers">Посмотрите программы с трансформерами</Link>. Перед заказом уточним, подойдёт ли помещение для большого костюма.
+      </p>
     </section>
     <section className={`container ${styles.section}`} aria-labelledby="venue-planning">
       <h2 id="venue-planning">Как договориться о празднике</h2>
