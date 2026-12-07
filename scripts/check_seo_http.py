@@ -51,7 +51,7 @@ def catalog(route):
             return rows
         page += 1
 
-paths = {p:p for p in ["/", "/animators", "/transformers", "/packages", "/shows", "/extras", "/characters", "/new-year", "/gallery", "/contacts", "/reviews", "/articles", "/holidays", "/holidays/kindergarten", "/holidays/graduation", "/holidays/large-events", "/venues", "/venues/vinni-puh"]}
+paths = {p:p for p in ["/", "/animators", "/transformers", "/transformers/video", "/packages", "/shows", "/extras", "/characters", "/new-year", "/gallery", "/contacts", "/reviews", "/articles", "/holidays", "/holidays/kindergarten", "/holidays/graduation", "/holidays/large-events", "/venues", "/venues/vinni-puh"]}
 for hero in catalog("characters"):
     slug = hero["slug"]
     if slug == "new-year-duo":
@@ -77,6 +77,11 @@ for path, canonical in paths.items():
         assert websites == [{"@context": "https://schema.org", "@type": "WebSite", "@id": "https://mu56.ru/#website", "name": "Мир Улыбок", "url": "https://mu56.ru/"}], (path, websites)
     else:
         assert not websites, (path, "WebSite belongs on the home page only")
+    videos = [schema for schema in head.schemas if schema.get("@type") == "VideoObject"]
+    if path == "/transformers/video":
+        assert len(videos) == 1, (path, videos)
+        assert videos[0]["thumbnailUrl"] == head.meta["og:image"], path
+        assert all(videos[0].get(field) for field in ("name", "description", "uploadDate", "contentUrl")), path
     for schema in head.schemas:
         if schema.get("@type") == "Service":
             assert schema["url"] == head.canonical

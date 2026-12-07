@@ -16,3 +16,16 @@
   color: var(--muted);
   line-height: 1.6;
 }
+
+.watch {
+  max-width: 760px;
+  margin: 0 auto;
+}
+
+.watch h1 {
+  margin-bottom: 20px;
+}
+
+.watch nav {
+  margin-top: 20px;
+}

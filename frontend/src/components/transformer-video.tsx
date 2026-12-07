@@ -1,3 +1,5 @@
+import Link from "next/link";
+import { transformerFilm } from "@/lib/transformer-film";
 import { DeferredVideo } from "./deferred-video";
 import styles from "./transformer-video.module.css";
 
@@ -6,9 +8,16 @@ export function TransformerVideo() {
     <div className="section-head">
       <h2 id="transformer-video-title">Бамблби и Оптимус на одном празднике</h2>
     </div>
-    <figure className={styles.film}>
-      <DeferredVideo src="/media/transformers/bumblebee-optimus-party.mp4" poster="/media/transformers/bumblebee-optimus-poster.webp" label="Бамблби и Оптимус Прайм на детском празднике, одна минута" />
-      <figcaption>Запись из нашего архива. На этом празднике выступали два больших робота. В базовой программе приезжают один большой робот и второй герой в обычном костюме.</figcaption>
-    </figure>
+    <TransformerFilmPlayer />
   </section>;
+}
+
+export function TransformerFilmPlayer({ watchPage = false }: { watchPage?: boolean }) {
+  return <figure className={styles.film}>
+    <DeferredVideo src={transformerFilm.src} poster={transformerFilm.poster} label={transformerFilm.label} eagerPoster={watchPage} />
+    <figcaption>
+      {transformerFilm.caption}
+      {!watchPage && <><br /><Link href={transformerFilm.path}>Открыть страницу видео</Link></>}
+    </figcaption>
+  </figure>;
 }

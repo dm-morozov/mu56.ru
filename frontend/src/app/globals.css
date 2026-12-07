@@ -121,6 +121,12 @@
 .group-offering-card .offering-card-bottom small{display:inline-block;margin-left:10px;font-size:12px;font-weight:400;color:var(--muted)}
 .group-offering-card .button{width:100%;justify-content:center;min-height:52px}
 .group-offering-card .package-detail{align-self:center;margin-top:16px;font-size:12px}
+.offering-card .offering-date-inquiry {
+  width: 100%;
+  margin-top: 12px;
+  padding-inline: 12px;
+}
+.offering-date-inquiry svg { flex-shrink: 0; }
 @media(max-width:700px){.group-offering-card .offering-card-body{padding:22px}}
 
 .reviews-source{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px 30px;padding:22px 0;margin-bottom:28px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}.reviews-source p{margin:0;max-width:650px;font-size:13px;color:var(--muted)}.reviews-source a{font-size:13px}.review-card figcaption a:hover{color:var(--orange)}.extra-details{align-self:center;font-size:12px;margin-top:16px}
