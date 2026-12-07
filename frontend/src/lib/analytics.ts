@@ -15,9 +15,12 @@ export const goals = {
 } as const;
 export type Goal = keyof typeof goals;
 export type AnalyticsParams = Record<string, string | number | boolean>;
+const catalogDateInquiries = ["bumblebee", "optimus-prime"] as const;
+export type CatalogDateInquiry = typeof catalogDateInquiries[number];
 type Ym = ((id: number, method: string, ...args: unknown[]) => void) & { a?: unknown[][]; l?: number };
 declare global { interface Window { ym?: Ym; mu56AnalyticsReady?: boolean } }
 const enums: Record<string, readonly string[]> = {
+  catalog_date_inquiry: catalogDateInquiries,
   field: ["name", "phone", "contact_method", "event_date", "event_time", "offering", "hero", "second_hero", "second_performer", "comment", "data_consent", "details", "addons", "tariff", "unknown"],
   reason: ["close", "pagehide", "network", "timeout", "csrf", "conflict", "rate_limit", "server", "validation", "unknown"],
   channel: ["phone", "telegram", "max", "vk", "avito", "instagram", "maps", "other"],

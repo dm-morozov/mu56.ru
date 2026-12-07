@@ -29,6 +29,10 @@ const atVenue = selectionReducer(initialSelection, choose({ offering: 'animation
 assert.equal(atVenue.venue, 'vinni-puh');
 assert.equal(selectionReducer(atVenue, close()).venue, 'vinni-puh');
 assert.equal(selectionReducer(atVenue, choose({ offering: 'full-party' })).venue, '');
+const fromCatalog = selectionReducer(initialSelection, choose({ offering: 'bumblebee', catalogDateInquiry: 'bumblebee' }));
+assert.equal(fromCatalog.catalogDateInquiry, 'bumblebee');
+assert.equal(selectionReducer(fromCatalog, choose({ offering: 'optimus-prime', catalogDateInquiry: 'optimus-prime' })).catalogDateInquiry, 'optimus-prime');
+assert.equal('catalogDateInquiry' in selectionReducer(selectionReducer(fromCatalog, close()), choose({ offering: 'bumblebee' })), false);
 assert.equal(bookingVenueForPath('/venues/vinni-puh'), 'vinni-puh');
 assert.equal(bookingVenueForPath('/venues/vinni-puh/'), 'vinni-puh');
 assert.equal(bookingVenueForPath('/venues/vinni-puh-other'), '');
