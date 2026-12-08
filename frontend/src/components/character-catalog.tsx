@@ -29,7 +29,7 @@ export function CharacterCatalog({ characters }: { characters: CharacterSummary[
   const input = useRef<HTMLInputElement>(null);
   const categories = useMemo(() => ["Все герои", ...Array.from(new Set(characters.map(item => item.category))).sort((a, b) => categoryRank(a) - categoryRank(b) || a.localeCompare(b, "ru"))], [characters]);
   const { category, search, sortOrder, updateFilters } = useCatalogNavigation(categories);
-  const searchMatches = useMemo(() => characters.filter(item => matchesCharacterSearch(item.name, search)), [characters, search]);
+  const searchMatches = useMemo(() => characters.filter(item => matchesCharacterSearch(item.name, search, item.slug)), [characters, search]);
   const filtered = useMemo(() => {
     const matches = searchMatches.filter(item => category === "Все герои" || item.category === category);
     return matches.sort((a, b) => {

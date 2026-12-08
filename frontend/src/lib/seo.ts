@@ -1,5 +1,5 @@
 import type { Character, Offering } from "./types";
-import { contacts } from "./contacts";
+import { businessProfiles, contacts } from "./contacts";
 import { transformerFilm } from "./transformer-film";
 
 export const siteOrigin = new URL(process.env.SITE_URL || "https://mu56.ru").origin;
@@ -41,7 +41,7 @@ export const organization = {
   "@context": "https://schema.org", "@type": "Organization", "@id": absoluteUrl("/#organization"),
   name: "Мир Улыбок", url: absoluteUrl("/"), telephone: "+79033922229",
   logo: absoluteUrl("/media/logo-kite.svg"), areaServed: { "@type": "City", name: "Оренбург" },
-  sameAs: Object.values(contacts),
+  sameAs: [...Object.values(contacts), ...businessProfiles.map(({ href }) => href)],
 };
 export const website = {
   "@context": "https://schema.org", "@type": "WebSite", "@id": absoluteUrl("/#website"),

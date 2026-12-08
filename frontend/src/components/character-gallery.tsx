@@ -1,5 +1,5 @@
 import { PhotoGallery } from "./photo-gallery";
-import { archivePhotoDescription } from "@/lib/archive-photo-descriptions";
+import { archivePhotoDescription, isLeonardoCupPhoto } from "@/lib/archive-photo-descriptions";
 import type { CharacterPhoto } from "@/lib/types";
 
 // This square portrait loses the performer's face in the centered 3:2 preview.
@@ -12,9 +12,13 @@ const ladybugPortraits = [
 
 export function CharacterGallery({ photos, name }: { photos?: CharacterPhoto[]; name: string }) {
   if (!photos?.length) return null;
+  const archiveDescription = "Фотографии из нашего архива. Костюм и детали программы согласуем для вашего праздника.";
+  const leonardoScene = photos.some(photo => isLeonardoCupPhoto(photo.url))
+    ? " На одном из кадров Леонардо рядом с детьми у стенки из разноцветных стаканчиков."
+    : "";
   return <PhotoGallery photos={photos.map(photo => ({
     ...photo,
     alt: archivePhotoDescription(photo.url, photo.alt),
     thumbnailPosition: photo.thumbnailPosition ?? (ladybugPortraits.some(path => photo.url.split("?")[0].endsWith(path)) ? "center top" : undefined),
-  }))} title={`${name} на праздниках`} description="Фотографии из нашего архива. Костюм и детали программы согласуем для вашего праздника." />;
+  }))} title={`${name} на праздниках`} description={archiveDescription + leonardoScene} />;
 }

@@ -14,7 +14,7 @@ export function HeroPicker({ heroes, value, onChange, label }: { heroes: readonl
   const [query, setQuery] = useState("");
   const [active, setActive] = useState(0);
   const selected = heroes.find(hero => hero.slug === value);
-  const filtered = heroes.filter(hero => matchesCharacterSearch(hero.name, query));
+  const filtered = heroes.filter(hero => matchesCharacterSearch(hero.name, query, hero.slug));
   const options = [{ slug: "", name: "Согласуем позже", availability: "available" }, ...filtered];
   const activeIndex = Math.min(active, options.length - 1);
   function pick(slug: string) {

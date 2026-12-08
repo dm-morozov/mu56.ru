@@ -4,8 +4,11 @@ from datetime import date, datetime, time, timedelta
 from zoneinfo import ZoneInfo
 
 from django.core.management.base import BaseCommand, CommandError
-from django.db.models import Count
+from django.db.models import Count, F, OuterRef, Subquery
+from django.db.models.fields.json import KT
+from django.utils import timezone
 
+from catalog.models import Offering
 from leads.models import Lead, TelegramNotification
 
 
@@ -15,6 +18,15 @@ class Command(BaseCommand):
     def add_arguments(self, parser):
         parser.add_argument("--start", required=True, help="Первый день, YYYY-MM-DD (включительно).")
         parser.add_argument("--end", required=True, help="Последний день, YYYY-MM-DD (включительно).")
+        parser.add_argument(
+            "--program-outcomes", action="store_true",
+            help="Сгруппировать заявки по исходной программе, программе после обсуждения и текущему статусу.",
+        )
+
+        parser.add_argument(
+            "--by-character", action="store_true",
+            help="Добавить совместную разбивку по программе, персонажам и текущему статусу.",
+        )
 
     def handle(self, *args, **options):
         try:
@@ -55,4 +67,28 @@ class Command(BaseCommand):
                 "Do not compare directly with analytics event counts; use visits with goals.",
             ],
         }
+        if options["program_outcomes"]:
+            # Only catalogue slugs may leave the report, including unlisted programmes.
+            # A missing or unrecognised snapshot is not the manager's current selection.
+            known_program = Offering.objects.filter(slug=OuterRef("snapshot_slug")).order_by().values("slug")
+            fields = ("requested_program", "current_program", "status")
+            rows = leads.alias(snapshot_slug=KT("selection_snapshot__offering__slug")).annotate(
+                requested_program=Subquery(known_program[:1]),
+                current_program=F("offering__slug"),
+            ).values(*fields).order_by(*fields).annotate(count=Count("pk"))
+            report["program_outcomes"] = list(rows)
+            report["program_outcomes_generated_at"] = timezone.now().astimezone(region).isoformat(timespec="seconds")
+        if options["by_character"]:
+            fields = ("offering__slug", "character__slug", "second_character__slug", "status")
+            rows = leads.order_by(*fields).values(*fields).annotate(count=Count("pk"))
+            report["by_program_character_status"] = [
+                {
+                    "program": row["offering__slug"],
+                    "character": row["character__slug"],
+                    "second_character": row["second_character__slug"],
+                    "status": row["status"],
+                    "count": row["count"],
+                }
+                for row in rows
+            ]
         self.stdout.write(json.dumps(report, ensure_ascii=False, indent=2))

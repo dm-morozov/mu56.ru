@@ -3,15 +3,30 @@ import { PackageCard } from "@/components/cards";
 import { PageIntro } from "@/components/page-intro";
 import { ChooseButton } from "@/components/choose-button";
 import { PhotoGallery } from "@/components/photo-gallery";
+import { StructuredData } from "@/components/structured-data";
 import { getOfferings } from "@/lib/catalog";
 import { basePrice, duration, rubles } from "@/lib/types";
-import { pageMetadata } from "@/lib/seo";
+import { absoluteUrl, pageMetadata } from "@/lib/seo";
 import styles from "./venue.module.css";
 import { venuePhotos } from "./photos";
 
 // Full width through 900px; above it the gallery takes 1.35 / 2.35 of
 // the container minus its 40px column gap (container is capped at 1240px).
 const heroGallerySizes = "(max-width:600px) calc(100vw - 36px), (max-width:900px) calc(100vw - 48px), (max-width:1100px) calc(57.4469vw - 50.5532px), (max-width:1320px) calc(57.4469vw - 68.9362px), 690px";
+
+const venue = {
+  "@context": "https://schema.org",
+  "@type": "Place",
+  "@id": absoluteUrl("/venues/vinni-puh#place"),
+  name: "Кондитерский дом «Винни-Пух»",
+  url: "https://winnipuhtort.ru/kontakty/",
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: "ул. Ульянова, 81",
+    addressLocality: "Оренбург",
+    addressCountry: "RU",
+  },
+};
 
 export const metadata = {
   ...pageMetadata("Детский праздник в «Винни-Пухе»", "Праздники с командой «Мира Улыбок» в кондитерском доме «Винни-Пух» на Ульянова, 81: анимация, выбор программы и согласование площадки.", "/venues/vinni-puh"),
@@ -24,6 +39,7 @@ export default async function VinniPuhPage() {
   const price = animation ? basePrice(animation) : undefined;
 
   return <main id="main">
+    <StructuredData data={venue} />
     <PageIntro path="/venues/vinni-puh" breadcrumbLabel="Праздники в «Винни-Пухе»" parents={[{ label: "Площадки для праздника", href: "/venues" }]} eyebrow="Площадка, где мы проводим праздники" title="Детский праздник в «Винни-Пухе»" description="" />
     <section className={`container ${styles.hero}`} aria-labelledby="venue-animation">
       <PhotoGallery className={styles.gallery} photos={venuePhotos} layout="carousel" carouselSizes={heroGallerySizes} title="Наши праздники в «Винни-Пухе»" description="Игры и встречи с героями на знакомой площадке." />
@@ -47,12 +63,12 @@ export default async function VinniPuhPage() {
         <p className={styles.signature}>Дмитрий Морозов · основатель «Мира Улыбок»</p>
       </div>
       <aside className={styles.address} aria-label="О площадке">
-        <span className="eyebrow">Кондитерский дом «Винни-Пух»</span>
-        <h2>Оренбург,<br />Ульянова, 81</h2>
+        <span className="eyebrow">{venue.name}</span>
+        <h2>{venue.address.addressLocality},<br />{venue.address.streetAddress}</h2>
         <p>«Винни-Пух» — кондитерский дом с тортами на заказ и пирожными. На своём сайте команда рассказывает о собственных рецептурах, сочетании классических традиций и современных подходов к оформлению.</p>
         <p>Торт и угощения можно обсудить с кондитерским домом, а героя, игры и шоу — с нами.</p>
         <a className="text-link" href="https://winnipuhtort.ru/" target="_blank" rel="noopener noreferrer">Посмотреть сайт «Винни-Пуха» ↗</a>
-        <a className="text-link" href="https://winnipuhtort.ru/kontakty/" target="_blank" rel="noopener noreferrer">Адрес и контакты площадки ↗</a>
+        <a className="text-link" href={venue.url} target="_blank" rel="noopener noreferrer">Адрес и контакты площадки ↗</a>
       </aside>
     </section>
     <section className={`container ${styles.section}`} aria-labelledby="venue-programs">

@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import {safeParams, safePath, contactChannel, track, submissionErrorReason, ANALYTICS_CHOICE} from '../frontend/src/lib/analytics.ts';
+import {analyticsPageUrl, safeParams, safePath, contactChannel, track, trackContactClick, submissionErrorReason, ANALYTICS_CHOICE} from '../frontend/src/lib/analytics.ts';
 import {FormJourney} from '../frontend/src/lib/form-journey.ts';
 assert.deepEqual(safeParams({name:'Private Name',phone:'+70000000000',comment:'secret',date:'2026-11-01',query:'personal',program:'animation',hero:'harry-potter',status:429,seconds:Infinity}),{program:'animation',hero:'harry-potter',status:429});
 assert.equal(safePath('/characters/harry-potter?phone=private#name'),'/characters/harry-potter');
@@ -7,6 +7,18 @@ assert.equal(safePath('/admin/leads/123'),null); assert.equal(safePath('/privacy
 assert.equal(safePath('/venues/'), '/venues');
 assert.equal(safePath('/venues/vinni-puh?phone=private#comment'), '/venues/vinni-puh');
 for (const path of ['/venues/vinni-puh/admin', '/admin/venues', '/venues/+79000000000', '/venues/%D0%B8%D0%BC%D1%8F']) assert.equal(safePath(path), null);
+for (const source of ['yandex_maps', 'google_maps', '2gis']) {
+  assert.equal(analyticsPageUrl('/', `?utm_source=${source}&phone=private&utm_campaign=private`), `https://mu56.ru/?utm_source=${source}`);
+}
+assert.equal(analyticsPageUrl('/venues/vinni-puh/', '?utm_source=winnipuhtort&utm_medium=referral&utm_campaign=venue_partner&name=private'), 'https://mu56.ru/venues/vinni-puh?utm_source=winnipuhtort');
+assert.equal(analyticsPageUrl('/transformers/bumblebee', '?utm_source=chatgpt.com&ref=private'), 'https://mu56.ru/transformers/bumblebee?utm_source=chatgpt.com');
+for (const search of ['?utm_source=private', '?utm_source=yandex_maps&utm_source=private', '?utm_source=winnipuhtort', '?utm_source=yandex_maps%26phone%3Dprivate']) {
+  assert.equal(analyticsPageUrl('/', search), 'https://mu56.ru/');
+}
+assert.equal(analyticsPageUrl('/transformers', '?utm_source=google_maps'), 'https://mu56.ru/transformers');
+assert.equal(analyticsPageUrl('/admin/leads', '?utm_source=google_maps'), null);
+assert.equal(analyticsPageUrl('/admin/leads', '?utm_source=chatgpt.com'), null);
+assert.deepEqual(safeParams({utm_source:'google_maps', name:'private'}), {});
 assert.equal(submissionErrorReason(403), 'csrf');
 assert.equal(submissionErrorReason(409), 'conflict');
 assert.equal(submissionErrorReason(400), 'validation');
@@ -122,4 +134,24 @@ const consentCallCount = calls.length;
 catalogJourney.open({ program: 'optimus-prime', catalog_date_inquiry: 'optimus-prime' });
 catalogJourney.submit(); catalogJourney.success();
 assert.equal(calls.length, consentCallCount);
+consent = 'accepted';
+const bookingContact = { bookingContactProgram: 'bumblebee', catalogDateInquiry: 'bumblebee' };
+const contactLink = (href, dataset) => ({ href, closest: () => dataset ? { dataset } : null });
+const telegramLink = contactLink('https://t.me/example?private=hidden', bookingContact);
+bookingContact.bookingContactProgram = 'optimus-prime';
+window.location.pathname = '/transformers';
+assert.equal(trackContactClick(telegramLink), true);
+assert.deepEqual(calls.at(-1), [105020810, 'reachGoal', 'contact_click', {
+  channel: 'telegram', contact_surface: 'booking_form', program: 'optimus-prime',
+  catalog_date_inquiry: 'bumblebee', page: '/transformers', schema: 'v1',
+}]);
+assert.equal(trackContactClick(contactLink('tel:+70000000000')), true);
+assert.deepEqual(calls.at(-1).at(-1), {channel:'phone', page:'/transformers', schema:'v1'});
+assert.deepEqual(safeParams({contact_surface:'private text', catalog_date_inquiry:'private text'}), {});
+const contactCount = calls.length;
+consent = 'denied';
+assert.equal(trackContactClick(telegramLink), false);
+assert.equal(calls.length, contactCount);
+consent = 'accepted';
+
 console.log('Analytics: privacy, consent/domain gating, quote errors, retries, success deduplication, abandon/resume and restored draft context passed.');

@@ -2,7 +2,7 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
-import { ANALYTICS_CHOICE, METRIKA_ID, contactChannel, safePath, track } from "@/lib/analytics";
+import { ANALYTICS_CHOICE, METRIKA_ID, analyticsPageUrl, safePath, track, trackContactClick } from "@/lib/analytics";
 import { useSelection } from "./store-provider";
 import styles from "./analytics-notice.module.css";
 
@@ -64,7 +64,8 @@ export function SiteAnalytics({ enabled }: { enabled: boolean }) {
       if (!window.ym) return;
       let referrer = "";
       try { if (document.referrer) referrer = new URL(document.referrer).origin; } catch { /* No raw referrer. */ }
-      try { window.ym(METRIKA_ID, "init", { defer: true, url: `https://mu56.ru${safePath(location.pathname) || "/"}`, referrer, webvisor: false, clickmap: false, trackLinks: false, trackHash: false, accurateTrackBounce: true }); } catch { return; }
+      const url = analyticsPageUrl(location.pathname, location.search) ?? "https://mu56.ru/";
+      try { window.ym(METRIKA_ID, "init", { defer: true, url, referrer, webvisor: false, clickmap: false, trackLinks: false, trackHash: false, accurateTrackBounce: true }); } catch { return; }
       window.mu56AnalyticsReady = true;
       previous.current = null;
       window.dispatchEvent(new Event("mu56-analytics-ready"));
@@ -88,7 +89,10 @@ export function SiteAnalytics({ enabled }: { enabled: boolean }) {
       if (!ready || !window.mu56AnalyticsReady || !path || previous.current === path) return;
       let referer = previous.current ? `https://mu56.ru${previous.current}` : "";
       if (!referer && document.referrer) { try { referer = new URL(document.referrer).origin; } catch { /* No raw referrer. */ } }
-      try { window.ym?.(METRIKA_ID, "hit", `https://mu56.ru${path}`, { title: "Мир Улыбок", referer }); } catch { return; }
+      const firstLanding = previous.current === null && path === safePath(location.pathname);
+      const url = analyticsPageUrl(path, firstLanding ? location.search : "");
+      if (!url) return;
+      try { window.ym?.(METRIKA_ID, "hit", url, { title: "Мир Улыбок", referer }); } catch { return; }
       previous.current = path;
     }
     hit(); window.addEventListener("mu56-analytics-ready", hit);
@@ -100,9 +104,7 @@ export function SiteAnalytics({ enabled }: { enabled: boolean }) {
       const media = target?.closest<HTMLElement>("[data-analytics-media]");
       if (media) track("media_interact", { media: media.dataset.analyticsMedia || "gallery", action: media.dataset.analyticsAction || "open" });
       const link = target?.closest<HTMLAnchorElement>("a[href]");
-      if (!link) return;
-      const channel = contactChannel(link.href);
-      if (channel) track("contact_click", { channel });
+      if (link) trackContactClick(link);
     }
     function video(event: Event) { if (event.target instanceof HTMLVideoElement) track("media_interact", { media: "video", action: event.type === "ended" ? "complete" : "play" }); }
     document.addEventListener("click", click); document.addEventListener("play", video, true); document.addEventListener("ended", video, true);

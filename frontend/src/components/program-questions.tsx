@@ -1,7 +1,7 @@
 import "./program-questions.css";
 import Link from "next/link";
 
-type Question = { title: string; answer: string };
+type Question = { title: string; answer: string; link?: { href: string; label: string } };
 
 const relatedPages = {
   transformers: [{ href: "/characters", label: "Посмотреть второго героя →" }],
@@ -12,7 +12,11 @@ const relatedPages = {
 const questions: Record<"transformers" | "packages" | "new-year", Question[]> = {
   transformers: [
     { title: "Как проходит шоу трансформеров на дне рождения?", answer: "К детям приезжают большой герой и аниматор в обычном костюме. Дети знакомятся с героями, играют вместе и фотографируются. На странице каждого большого героя можно посмотреть его костюм и цену программы. Второго персонажа выбираем с вами из доступных на дату праздника." },
-    { title: "Можно пригласить трансформера в квартиру?", answer: "Да. Для помещения нужны потолки от 2,30 м. Размер дверей не критичен; проходы и свободное место для игр обсудим заранее. Расскажите о вашей площадке до заказа." },
+    {
+      title: "Можно пригласить трансформера в квартиру?",
+      answer: "Да. Для помещения нужны потолки от 2,30 м. Размер дверей не критичен. Проходы и свободное место для игр обсудим заранее. Если сомневаетесь, что хватит места, пришлите фото площадки и сообщите высоту потолка.",
+      link: { href: "/articles/transformer-doma#section-2", label: "Как проверить квартиру перед приездом робота" },
+    },
     { title: "Можно продолжить праздник шоу?", answer: "После встречи с героями оба участника переоденутся и проведут согласованное шоу. На странице выбранного трансформера можно добавить шоу и посмотреть расчёт. Продолжительность, состав и выезд подтвердим до праздника." },
     { title: "Как узнать, свободен ли герой на нашу дату?", answer: "Выберите программу и оставьте заявку с датой, временем и местом праздника. Проверим возможность выезда и согласуем второго героя. Отправка заявки сама по себе не бронирует дату." },
   ],
@@ -37,7 +41,7 @@ export function ProgramQuestions({ program }: { program: keyof typeof questions 
     <div><span className="eyebrow">Перед выбором программы</span><h2 id={titleId}>Ответы на ваши вопросы</h2></div>
     <div className="faq-list">{questions[program].map(question => <details key={question.title}>
       <summary>{question.title}<span aria-hidden="true">+</span></summary>
-      <p>{question.answer}</p>
+      <p>{question.answer}{question.link && <> <Link href={question.link.href} className="text-link">{question.link.label}</Link></>}</p>
     </details>)}<div className="program-questions-links">{relatedPages[program].map(link => <Link key={link.href} href={link.href} className="text-link">{link.label}</Link>)}</div></div>
   </section>;
 }

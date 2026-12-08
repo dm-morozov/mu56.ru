@@ -12,7 +12,7 @@ import { ProgramQuestions } from "@/components/program-questions";
 import { getOccasion } from "@/lib/occasions";
 import { offeringSearchTitle, offeringSearchDescription } from "@/lib/offering-seo";
 import { ProgramReading } from "@/components/program-reading";
-import { TransformerReview } from "@/components/transformer-review";
+import { PartyReview } from "@/components/party-review";
 const kinds: Record<string, string> = { packages: "package", transformers: "transformer", shows: "show", extras: "extra" };
 export async function generateMetadata({ params }: { params: Promise<{ section: string; slug: string }> }) { const { section, slug } = await params; const item = (await getOfferings()).find(p => p.slug === slug && p.kind === kinds[section]); if (!item) return {title:"Программа не найдена"}; return pageMetadata(offeringSearchTitle(item), offeringSearchDescription(item), `/${section}/${slug}`); }
 export default async function DetailPage({ params, searchParams }: { params: Promise<{ section: string; slug: string }>; searchParams: Promise<{ occasion?: string | string[] }> }) {
@@ -38,7 +38,7 @@ export default async function DetailPage({ params, searchParams }: { params: Pro
     {isTransformer && (slug === "bumblebee" || slug === "optimus-prime") && <p className="container"><Link href="/transformers#video" className="text-link">Посмотреть видео праздника с Бамблби и Оптимусом →</Link></p>}
     {offeringGalleries[item.slug] && <PhotoGallery photos={offeringGalleries[item.slug]} title={`${item.name} на праздниках`} description="Настоящие фотографии из нашего архива: от первого удара до сладкого финала." />}
     {isTransformer && <>
-      <TransformerReview storyKey={item.slug} />
+      <PartyReview storyKey={item.slug} />
       <ProgramQuestions program="transformers" />
     </>}
     <ProgramReading offering={item} />

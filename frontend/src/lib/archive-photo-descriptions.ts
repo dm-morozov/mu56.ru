@@ -4,6 +4,12 @@ const descriptions: Record<string, string> = {
   "b3976bd50aa042a689f17d4e6d83be58.webp": "Дед Мороз поднимает варежку, Снегурочка позирует рядом возле зеркала",
 };
 
+// Archive photo from slider_photo_4.jpg; a replacement upload receives a new file name.
+export function isLeonardoCupPhoto(url: string): boolean {
+  return url.split(/[?#]/, 1)[0].endsWith("/uploads/characters/ninja-turtle/f3abbdabee544497922da8a43e6387aa.webp");
+}
+
 export function archivePhotoDescription(url: string, fallback: string): string {
+  if (isLeonardoCupPhoto(url)) return "Леонардо рядом с детьми и стенкой из разноцветных стаканчиков";
   return descriptions[url.split("/").pop() || ""] || fallback;
 }

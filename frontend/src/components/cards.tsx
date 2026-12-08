@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ArrowUpRight, Clock3, Mic2, Sparkles } from "lucide-react";
 import { type CharacterSummary, type Offering, basePrice, duration, rubles } from "@/lib/types";
 import { characterImage, characterIsPhoto, offeringUrl, packageImage } from "@/lib/images";
+import { bigHeroCardName } from "@/lib/character-search";
 import { ShowCard } from "./show-card";
 import { ChooseButton } from "./choose-button";
 import type { CatalogDateInquiry } from "@/lib/analytics";
@@ -13,9 +14,9 @@ export function CharacterCard({ character, index = 0, headingLevel = 3 }: { char
   const Heading = headingLevel === 2 ? "h2" : "h3";
   const src = characterImage(character.slug);
   const host = character.slug === "graduation-host";
-  const bigHeroNames: Record<string, string> = { bumblebee: "Бамблби", "iron-man": "Железный человек", "optimus-prime": "Оптимус Прайм" };
-  const name = bigHeroNames[character.slug] ? `${bigHeroNames[character.slug]} + второй герой на выбор` : character.name;
-  const href = character.slug === "new-year-duo" ? "/new-year" : bigHeroNames[character.slug] ? `/transformers/${character.slug}` : `/characters/${character.slug}`;
+  const bigHero = bigHeroCardName(character.slug);
+  const name = bigHero ?? character.name;
+  const href = character.slug === "new-year-duo" ? "/new-year" : bigHero ? `/transformers/${character.slug}` : `/characters/${character.slug}`;
   return <article className={`character-card tone-${index % 5} ${characterIsPhoto(character.slug) ? "character-card-photo" : ""} ${character.slug === "new-year-duo" ? "character-card-new-year" : ""} ${host ? "character-card-host" : ""}`}>
     <Link href={href} className="character-visual" aria-label={`Посмотреть: ${name}`}>
       <span className="character-orbit" aria-hidden="true" />
