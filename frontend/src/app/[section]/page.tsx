@@ -5,7 +5,7 @@ import { ServiceCard } from "@/components/service-card";
 import { PageIntro } from "@/components/page-intro";
 import { PackageComparison } from "@/components/package-comparison";
 import { PackageOverview } from "@/components/package-overview";
-import { TransformerReview } from "@/components/transformer-review";
+import { PartyReview } from "@/components/party-review";
 import { TransformerVideo } from "@/components/transformer-video";
 import { ProgramQuestions } from "@/components/program-questions";
 
@@ -36,6 +36,6 @@ export default async function SectionPage({ params }: { params: Promise<{ sectio
       catalogDateInquiry={section === "transformers" && item.availability !== "unavailable" && (item.slug === "bumblebee" || item.slug === "optimus-prime") ? item.slug : undefined}
     />
   ))}</div>{info.kind === "package" && <PackageComparison packages={offerings} />}</section>
-    {section === "transformers" && <><TransformerVideo /><TransformerReview storyKey="yard-party" /></>}
+    {section === "transformers" && <><TransformerVideo /><PartyReview storyKey="yard-party" /></>}
     {(section === "transformers" || section === "packages") && <ProgramQuestions program={section} />}</main>;
 }

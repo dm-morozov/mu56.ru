@@ -27,5 +27,14 @@
 }
 
 .watch nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 20px;
   margin-top: 20px;
+}
+
+.watch nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
 }

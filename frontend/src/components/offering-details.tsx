@@ -12,6 +12,7 @@ import { PackageDetails } from "./package-details";
 export function OfferingDetails({ offering, allOfferings, occasion }: { offering: Offering; allOfferings: Offering[]; occasion?: NonNullable<ReturnType<typeof getOccasion>> }) {
   if (offering.kind === "package") return <PackageDetails offering={offering} allOfferings={allOfferings} occasion={occasion} />;
   const transformer = offering.kind === "transformer";
+  const bumblebeeOrOptimus = transformer && (offering.slug === "bumblebee" || offering.slug === "optimus-prime");
   const price = basePrice(offering);
   const extra = offering.kind === "extra" ? extraContent[offering.slug] : undefined;
   const image = transformer ? characterImage(offering.slug) : offering.kind === "seasonal" ? characterImage("new-year-duo") : extra?.image || serviceImage(offering.slug);
@@ -26,7 +27,7 @@ export function OfferingDetails({ offering, allOfferings, occasion }: { offering
     <div className="detail-copy"><span className="eyebrow">{transformer ? "Два героя. Один большой праздник." : "Давайте выберем вашу программу"}</span><h2>{transformer ? "Большой герой + второй герой на выбор" : offering.name}</h2><p>{extra?.description || offering.description || "Подберём формат под вашу площадку и гостей."}</p>
       {extra && <><p className="detail-requirements">{extra.note}</p></>}<div className="detail-badges">{offering.duration_minutes && <span className="small-badge"><Clock3 size={14} />{offering.duration_is_approximate ? "Около " : ""}{duration(offering.duration_minutes)}</span>}{transformer && <span className="small-badge"><Users size={14} />{offering.included_performers} {offering.included_performers === 1 ? "аниматор" : "участника команды"}</span>}</div>
       {price && offering.kind !== "seasonal" ? <div className="detail-price">{rubles(price)}<small>{extra ? offering.duration_minutes ? `за ${duration(offering.duration_minutes)}` : "к стоимости программы" : "за программу"}</small></div> : offering.kind !== "seasonal" && <div className="detail-price">Цену уточним</div>}
-      {transformer && (offering.slug === "bumblebee" || offering.slug === "optimus-prime") && <p>Трансформеров чаще приглашают на праздники детей примерно от 4 до 10 лет. Игры подбираем по возрасту детей и месту праздника.</p>}
+      {bumblebeeOrOptimus && <p>Трансформеров чаще приглашают на праздники детей примерно от 4 до 10 лет. Игры подбираем по возрасту детей и месту праздника.</p>}
       {transformer && <ChooseButton offering={offering.slug}>Хочу эту программу</ChooseButton>}
       <div className="detail-tariffs">{addon && <div><span>Добавить к анимации</span><strong>+ {rubles(addon.amount_rub)}</strong></div>}{offering.prices.filter(p => p.context === "second_performer").map(p => <div key={p.code}><span>Добавить второго аниматора</span><strong>+ {rubles(p.amount_rub)}</strong></div>)}
       </div>
@@ -36,6 +37,9 @@ export function OfferingDetails({ offering, allOfferings, occasion }: { offering
       {addonOnly && <p className="muted">Доступно только вместе с нашей программой праздника.</p>}
       {!transformer && <ChooseButton offering={addonOnly ? "animation" : offering.slug} addons={addonOnly ? [offering.slug] : undefined} className={offering.kind === "show" ? "button outline" : "button orange"}>{extra?.action || (addonOnly ? "Добавить к программе" : offering.kind === "show" ? "Заказать только шоу" : "Хочу эту программу")}</ChooseButton>}<p className="detail-terms"><ShieldCheck size={15} /> Оплата после праздника. Не понравится — можете не платить.<br />Удалённый выезд оплачивается отдельно, стоимость уточним по адресу.</p>
     </div>
-      {transformer && <section className="transformer-extras" aria-labelledby="transformer-extras-title" data-nosnippet={offering.slug === "bumblebee" ? "" : undefined}><div className="section-head"><div><span className="eyebrow">Праздник с продолжением</span><h2 id="transformer-extras-title">Добавьте празднику <em>впечатлений</em></h2></div><p>После встречи с героями оба аниматора переоденутся и проведут шоу. Выберите добавку — продолжим в конструкторе.</p></div><ProgramExtras offering={offering} offerings={allOfferings} /></section>}
+      {transformer && <section className="transformer-extras" aria-labelledby="transformer-extras-title" data-nosnippet={bumblebeeOrOptimus ? "" : undefined}>
+        <div className="section-head"><div><span className="eyebrow">Праздник с продолжением</span><h2 id="transformer-extras-title">Добавьте празднику <em>впечатлений</em></h2></div><p>После встречи с героями оба аниматора переоденутся и проведут шоу. Выберите добавку — продолжим в конструкторе.</p></div>
+        <ProgramExtras offering={offering} offerings={allOfferings} />
+      </section>}
   </div>;
 }

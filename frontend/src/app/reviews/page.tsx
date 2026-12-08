@@ -3,6 +3,7 @@ import { ReviewCards } from "@/components/editorial-cards";
 import { PageIntro } from "@/components/page-intro";
 import { ChooseButton } from "@/components/choose-button";
 import { pageMetadata } from "@/lib/seo";
+import { yandexMapsProfile } from "@/lib/contacts";
 
 export const metadata = pageMetadata("Отзывы об аниматорах и детских праздниках в Оренбурге", "Отзывы родителей о «Мире Улыбок»: дни рождения, праздники в детском саду, трансформеры и шоу. Впечатления детей и взрослых со ссылками на профиль Авито.", "/reviews");
 export default async function ReviewsPage() {
@@ -15,7 +16,7 @@ export default async function ReviewsPage() {
       {reviews.length ? <ReviewCards reviews={reviews} /> : <p>Отзывы скоро появятся. Пока можно посмотреть фотографии наших праздников.</p>}
       <div className="reviews-source">
         <p>Мы были у вас на празднике? Расскажите, как всё прошло.</p>
-        <a href="https://yandex.ru/maps/org/mir_ulybok/170646325221/reviews/" className="text-link">Оставить отзыв на Яндекс Картах ↗</a>
+        <a href={`${yandexMapsProfile}reviews/`} className="text-link">Оставить отзыв на Яндекс Картах ↗</a>
       </div>
     </section>
     <section className="container final-cta"><div><h2>Теперь устроим<br />ваш праздник?</h2><p>Расскажите, кого мечтает встретить ребёнок.</p></div><ChooseButton>Подобрать программу</ChooseButton></section>

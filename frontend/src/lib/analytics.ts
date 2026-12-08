@@ -21,6 +21,7 @@ type Ym = ((id: number, method: string, ...args: unknown[]) => void) & { a?: unk
 declare global { interface Window { ym?: Ym; mu56AnalyticsReady?: boolean } }
 const enums: Record<string, readonly string[]> = {
   catalog_date_inquiry: catalogDateInquiries,
+  contact_surface: ["booking_form"],
   field: ["name", "phone", "contact_method", "event_date", "event_time", "offering", "hero", "second_hero", "second_performer", "comment", "data_consent", "details", "addons", "tariff", "unknown"],
   reason: ["close", "pagehide", "network", "timeout", "csrf", "conflict", "rate_limit", "server", "validation", "unknown"],
   channel: ["phone", "telegram", "max", "vk", "avito", "instagram", "maps", "other"],
@@ -33,6 +34,24 @@ export function safePath(path: string): string | null {
   const clean = path.split(/[?#]/)[0].replace(/\/$/, "") || "/";
   return /^(\/|\/(animators|transformers|packages|characters|shows|extras|new-year|gallery|contacts|reviews|articles|holidays|venues)(\/[a-z-]{1,70})?)$/.test(clean) ? clean : null;
 }
+
+const referralLandingPaths = new Map([
+  ["yandex_maps", "/"],
+  ["google_maps", "/"],
+  ["2gis", "/"],
+  ["winnipuhtort", "/venues/vinni-puh"],
+]);
+
+export function analyticsPageUrl(pathname: string, search = ""): string | null {
+  const path = safePath(pathname);
+  if (!path) return null;
+  const sources = new URLSearchParams(search).getAll("utm_source");
+  const [source] = sources;
+  const knownSource = source === "chatgpt.com" || referralLandingPaths.get(source) === path;
+  const tag = sources.length === 1 && knownSource ? `?utm_source=${source}` : "";
+  return `https://mu56.ru${path}${tag}`;
+}
+
 // This POST endpoint returns 403 on CSRF rejection and 409 on a saved-key conflict.
 export function submissionErrorReason(status: number): string {
   return status === 403 ? "csrf" : status === 409 ? "conflict" : status === 429 ? "rate_limit" : status >= 500 ? "server" : status === 400 || status === 422 ? "validation" : "unknown";
@@ -55,6 +74,18 @@ export function safeParams(params: AnalyticsParams): AnalyticsParams {
     else if (["started", "phone_ready", "details", "selected", "checked", "resumed"].includes(key) && typeof value === "boolean") safe[key] = value;
   }
   return safe;
+}
+export function trackContactClick(link: HTMLAnchorElement): boolean {
+  const channel = contactChannel(link.href);
+  if (!channel) return false;
+  const booking = link.closest<HTMLElement>("[data-booking-contact-program]")?.dataset;
+  const params: AnalyticsParams = { channel };
+  if (booking) {
+    params.contact_surface = "booking_form";
+    params.program = booking.bookingContactProgram || "unknown";
+    if (booking.catalogDateInquiry) params.catalog_date_inquiry = booking.catalogDateInquiry;
+  }
+  return track("contact_click", params);
 }
 export function analyticsAllowed(): boolean {
   try { return window.location.hostname === "mu56.ru" && localStorage.getItem(ANALYTICS_CHOICE) === "accepted" && window.mu56AnalyticsReady === true; } catch { return false; }

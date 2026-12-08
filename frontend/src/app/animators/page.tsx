@@ -1,4 +1,5 @@
 import "./animators.css";
+import { Suspense } from "react";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import Image from "next/image";
 import Link from "next/link";
@@ -12,6 +13,7 @@ import { ChooseButton } from "@/components/choose-button";
 import { CharacterGallery } from "@/components/character-gallery";
 import { StructuredData } from "@/components/structured-data";
 import { AnimationPlanning } from "@/components/animation-planning";
+import { PartyReview } from "@/components/party-review";
 
 const description = "Выездные аниматоры на день рождения и детский праздник в Оренбурге. Любимые персонажи, игры по возрасту, реальные фотографии и пакеты с шоу. Оплата после праздника.";
 export const metadata = {
@@ -44,7 +46,7 @@ export default async function AnimatorsPage() {
         <p>Пригласите аниматора на день рождения ребёнка. Приедем к вам домой, в кафе или детский сад в Оренбурге. Герой познакомится с гостями и проведёт игры и задания по возрасту.</p>
         <div className="animation-tariff"><strong>{price ? rubles(price) : "Стоимость уточним"}</strong><span>{duration(animation.duration_minutes)} · {animation.included_performers === 1 ? "один аниматор" : `${animation.included_performers} аниматора`} · герой на выбор</span></div>
         <div className="hero-actions"><ChooseButton offering={animation.slug}>Обсудить праздник</ChooseButton><Link href="/characters" className="button outline">Выбрать героя</Link></div>
-        {bumblebee && <p><Link href="/transformers/bumblebee" className="text-link">Большой Бамблби со вторым героем{bumblebeePrice ? ` — ${rubles(bumblebeePrice)}` : ""}{bumblebee.duration_minutes ? ` · ${duration(bumblebee.duration_minutes)}` : ""} →</Link></p>}
+        {bumblebee && <p className="animation-hero-transformer"><Link href="/transformers/bumblebee" className="text-link">Большой Бамблби со вторым героем{bumblebeePrice ? ` — ${rubles(bumblebeePrice)}` : ""}{bumblebee.duration_minutes ? ` · ${duration(bumblebee.duration_minutes)}` : ""} →</Link></p>}
         <p className="animation-venue">Также выезжаем в школы, детские студии и на открытые площадки. Стоимость дороги в удалённые районы согласуем по адресу.</p>
       </div>
       <div className="animation-hero-photo">
@@ -72,6 +74,7 @@ export default async function AnimatorsPage() {
     </section></div>
 
     <AnimationPlanning />
+    <Suspense fallback={null}><PartyReview storyKey="home-birthday" /></Suspense>
     <CharacterGallery name="Аниматоры" photos={photos} />
     <section className="container animation-questions"><div><span className="eyebrow">Чтобы было спокойно родителям</span><h2>Обсудим детали <em>заранее</em></h2><div className="guarantee-card"><strong>Гарантия хорошего праздника</strong><p>Оплата после праздника.<br />Не понравится — можете не платить.</p></div></div><div className="faq-list">
       <details>
@@ -80,6 +83,11 @@ export default async function AnimatorsPage() {
         <p>Если ребёнок ждёт Бамблби или Оптимуса, <Link href="/transformers" className="text-link">посмотрите условия выезда трансформеров</Link> и выберите героя. Перед заказом уточним, подходит ли помещение.</p>
       </details>
       <details><summary>Сколько детей может участвовать?</summary><p>Проводим праздники для небольшой компании и больших групп. Количество ведущих и дополнительный звук подбираем по числу гостей и формату. Для сада, школы или выпускного условия согласуем отдельно.</p></details>
+      <details>
+        <summary>Может ли герой поздравить ребёнка у торта?</summary>
+        <p>Да, если запланировать торт на время программы. При заказе согласуем, кто вынесет торт и когда, чтобы герой успел поздравить ребёнка.</p>
+        <Link href="/articles/igry-shou-i-tort" className="text-link">Как спланировать игры, шоу и торт →</Link>
+      </details>
       <details><summary>Можно добавить шоу?</summary><p>Да. Посмотрите готовые пакеты с азотным шоу, серебряным шоу или сладкой ватой. Содержание и итоговую стоимость подтвердим при обсуждении заказа.</p></details>
       <details><summary>Сколько стоит аниматор и что входит в цену?</summary><p>{price ? `Базовая анимация стоит ${rubles(price)}.` : "Стоимость базовой анимации уточним при обращении."} В программе — {duration(animation.duration_minutes)}, {animation.included_performers === 1 ? "один аниматор" : `${animation.included_performers} участника команды`} и выбранный доступный герой. Шоу, фотограф и дополнительный звук согласуются отдельно. Выезд в удалённые районы может оплачиваться отдельно — стоимость уточним по адресу до праздника.</p></details>
       <details><summary>Как заказать аниматора?</summary><p>Оставьте заявку с датой, возрастом ребёнка, местом проведения и пожеланиями к герою. Уточним свободное время, состав и стоимость выезда. Если ещё не выбрали персонажа, поможем подобрать его. Отправка заявки сама по себе не бронирует дату.</p></details>

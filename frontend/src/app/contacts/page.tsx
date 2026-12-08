@@ -2,7 +2,7 @@ import { PageIntro } from "@/components/page-intro";
 import Image from "next/image";
 import Link from "next/link";
 import { ChooseButton } from "@/components/choose-button";
-import { messengers, socialProfiles } from "@/lib/contacts";
+import { businessProfiles, messengers, socialProfiles } from "@/lib/contacts";
 export const metadata = { title: "Контакты", description: "Свяжитесь с «Миром Улыбок» в Оренбурге: телефон, Telegram и MAX. Обсудим дату, выезд, персонажей и программу детского праздника.", alternates: { canonical: "/contacts" } };
 export default function ContactsPage() {
   return <main id="main">
@@ -23,10 +23,11 @@ export default function ContactsPage() {
           <h2 className="contact-social-title">Больше наших праздников</h2>
           <div className="contact-channels">{socialProfiles.map(item => <a key={item.name} className="text-link" href={item.href} target="_blank" rel="noopener noreferrer">{item.name} ↗</a>)}</div>
           <p className="contact-travel">Работаем на выезде: дома, в кафе, детском саду, школе или на улице. Условия площадки и стоимость дороги для удалённых районов согласуем отдельно.</p>
-          <h2 className="contact-social-title">Площадка нашего партнёра</h2>
-          <p>Проводим праздники и в Кондитерском доме «Винни-Пух»: Оренбург, ул. Ульянова, 81. Дату, программу и условия проведения на этой площадке согласуем заранее.</p>
+          <h2 className="contact-social-title">Профили «Мира Улыбок»</h2>
+          <div className="contact-channels">{businessProfiles.map(item => <a key={item.name} className="text-link" href={item.href} target="_blank" rel="noopener noreferrer">{item.name} ↗</a>)}</div>
+          <h2 className="contact-social-title">Праздники на Ульянова, 81</h2>
+          <p>Проводим праздники в кондитерском доме «Винни-Пух» на ул. Ульянова, 81 в Оренбурге. Чтобы забронировать праздник на этой площадке, позвоните или напишите нам. Согласуем дату, время и программу.</p>
           <p><Link className="text-link" href="/venues/vinni-puh">Фотографии и программы в «Винни-Пухе» →</Link></p>
-          <a className="text-link" href="https://yandex.ru/maps/org/mir_ulybok/170646325221/" target="_blank" rel="noopener noreferrer">Посмотреть на карте ↗</a>
         </div>
         <div className="contact-introduction">
           <span className="eyebrow">Давайте знакомиться</span>

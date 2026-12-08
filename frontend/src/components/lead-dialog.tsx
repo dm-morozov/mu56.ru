@@ -287,7 +287,9 @@ export function LeadDialog({ catalog, onSubmissionStateChange }: { catalog: Book
         {error && <p id="lead-submit-error" ref={errorRef} tabIndex={-1} className="form-error" role="alert">{error}</p>}
         {submitHelp && <p id="lead-submit-help" className="lead-submit-help">{submitHelp}</p>}
         <button className="button orange form-submit" aria-describedby={[error && "lead-submit-error", submitHelp && "lead-submit-help"].filter(Boolean).join(" ") || undefined} disabled={busy || !!scheduleError || (!!pricedComposition && !quote)}>{busy ? "Отправляем…" : error ? "Повторить отправку" : "Обсудить мой праздник"}</button>
-        <div className="lead-contact-options"><p>Или свяжитесь с нами напрямую</p><a className="form-phone" href="tel:+79033922229"><Phone size={16} aria-hidden="true" /> Позвонить: +7 903 392-22-29</a><MessengerLinks /><small>Мессенджеры откроются в новой вкладке.</small></div>
+        <div className="lead-contact-options" data-booking-contact-program={program?.slug || "unknown"} data-catalog-date-inquiry={selection.catalogDateInquiry}>
+          <p>Или свяжитесь с нами напрямую</p><a className="form-phone" href="tel:+79033922229"><Phone size={16} aria-hidden="true" /> Позвонить: +7 903 392-22-29</a><MessengerLinks /><small>Мессенджеры откроются в новой вкладке.</small>
+        </div>
         </fieldset>
       </form>
     </>}
