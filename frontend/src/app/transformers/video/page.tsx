@@ -51,6 +51,10 @@ export default function TransformerWatchPage() {
         <Link className="text-link" href="/transformers/optimus-prime">Программа Оптимуса Прайма</Link>
         <Link className="text-link" href="/transformers">Посмотреть программы с трансформерами</Link>
       </nav>
+      <section className={styles.watchDetails} aria-labelledby="video-scenes-title">
+        <h2 id="video-scenes-title">Что видно в ролике</h2>
+        <p>Бамблби наклоняется к детям и протягивает руку. В общем кадре рядом видны жёлтый костюм Бамблби и сине-красный костюм Оптимуса Прайма.</p>
+      </section>
     </div>
   </main>;
 }

@@ -27,8 +27,13 @@ export default async function AnimatorsPage() {
   const animation = offerings.find(item => item.kind === "animation" && item.slug === "animation");
   if (!animation) notFound();
   const price = basePrice(animation);
-  const bumblebee = offerings.find(item => item.kind === "transformer" && item.slug === "bumblebee" && item.availability !== "unavailable" && item.included_performers === 2);
+  const transformerPairs = offerings.filter(item =>
+    item.kind === "transformer" && item.availability !== "unavailable" && item.included_performers === 2
+  );
+  const bumblebee = transformerPairs.find(item => item.slug === "bumblebee");
   const bumblebeePrice = bumblebee && basePrice(bumblebee);
+  const optimus = transformerPairs.find(item => item.slug === "optimus-prime");
+  const optimusPrice = optimus && basePrice(optimus);
   const favourites = ["spider-man", "tiktok", "captain-america", "chase"];
   const characters = favourites.flatMap(slug => animation.characters.filter(hero => hero.slug === slug));
   const packages = ["full-party", "ice-breath", "sweet-vibe"].flatMap(slug => offerings.filter(item => item.kind === "package" && item.slug === slug));
@@ -70,7 +75,15 @@ export default async function AnimatorsPage() {
       <div className="section-head"><div><span className="eyebrow">Кого ждёт ваш ребёнок?</span><h2 id="animation-heroes-title">Герои для вашего <em>праздника</em></h2></div><p>Четыре варианта для знакомства — остальные герои есть в каталоге. Посмотрите реальные костюмы и описания. Доступность уточним для вашей даты.</p></div>
       <div className="character-grid">{characters.map((hero, index) => <CharacterCard key={hero.slug} character={hero} index={index} />)}</div>
       {turtle && <p>Ребёнок любит Черепашек-ниндзя? <Link className="text-link" href={`/characters/${turtle.slug}`}>Посмотрите программу с Леонардо →</Link></p>}
-      <div className="animation-section-links"><Link className="button outline" href="/characters">Посмотреть всех персонажей</Link><Link className="text-link" href="/transformers">Трансформеры на день рождения →</Link></div>
+      <div className="animation-section-links">
+        <Link className="button outline" href="/characters">Посмотреть всех персонажей</Link>
+        {optimus && <Link className="text-link" href="/transformers/optimus-prime">
+          Оптимус Прайм со вторым героем{optimusPrice ? ` — ${rubles(optimusPrice)}` : ""}
+          {optimus.duration_minutes ? ` · ${duration(optimus.duration_minutes)}` : ""}
+          {"\u00a0→"}
+        </Link>}
+        <Link className="text-link" href="/transformers">Трансформеры на день рождения →</Link>
+      </div>
     </section>
 
     <div className="animation-packages-band"><section className="container animation-packages" aria-labelledby="animation-packages-title">

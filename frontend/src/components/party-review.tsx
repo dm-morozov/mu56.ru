@@ -5,6 +5,7 @@ import { getReviews } from "@/lib/editorial";
 // Match the chosen published stories by their defining details, without copying review text.
 const stories = new Map([
   ["home-birthday", { title: "Как прошёл день рождения дома", matches: [/приглашали домой/iu, /детей в возрасте/iu] }],
+  ["kindergarten-birthday", { title: "Как прошёл день рождения в детском саду", matches: [/отмечали сыну день рождения в детском саду/iu, /пригласили Дмитрия и Александра/iu] }],
   ["yard-party", { title: "Как прошёл праздник с Бамблби и Человеком-пауком во дворе", matches: [/бамблби/iu, /человека[\s-]+паука/iu, /на улице возле дома/iu] }],
   ["bumblebee", { title: "Бамблби на дне рождения на футбольном поле", matches: [/бамблби/iu, /футбольном поле/iu] }],
   ["optimus-prime", { title: "Оптимус Прайм и Человек-паук на празднике", matches: [/оптимус/iu, /человек[\s+-]+паук/iu] }],

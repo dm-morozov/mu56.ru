@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ArrowUpRight, Clock3, Mic2, Sparkles } from "lucide-react";
 import { type CharacterSummary, type Offering, basePrice, duration, rubles } from "@/lib/types";
 import { characterImage, characterIsPhoto, offeringUrl, packageImage } from "@/lib/images";
+import { archivePhotoDescription } from "@/lib/archive-photo-descriptions";
 import { bigHeroCardName } from "@/lib/character-search";
 import { ShowCard } from "./show-card";
 import { ChooseButton } from "./choose-button";
@@ -20,7 +21,7 @@ export function CharacterCard({ character, index = 0, headingLevel = 3 }: { char
   return <article className={`character-card tone-${index % 5} ${characterIsPhoto(character.slug) ? "character-card-photo" : ""} ${character.slug === "new-year-duo" ? "character-card-new-year" : ""} ${host ? "character-card-host" : ""}`}>
     <Link href={href} className="character-visual" aria-label={`Посмотреть: ${name}`}>
       <span className="character-orbit" aria-hidden="true" />
-      {src ? <Image sizes="(max-width: 600px) 50vw, (max-width: 900px) 50vw, 400px" src={src} alt={host ? "Дмитрий Морозов, основатель «Мира Улыбок»" : name} loading="lazy" width="400" height="520" /> : <div className="no-portrait"><Mic2 size={52} /><span>Программа с ведущим</span></div>}
+      {src ? <Image sizes="(max-width: 600px) 50vw, (max-width: 900px) 50vw, 400px" src={src} alt={host ? "Дмитрий Морозов, основатель «Мира Улыбок»" : archivePhotoDescription(src, name)} loading="lazy" width="400" height="520" /> : <div className="no-portrait"><Mic2 size={52} /><span>Программа с ведущим</span></div>}
       <span className="card-open"><ArrowUpRight size={20} /></span>
     </Link>
     <div className="character-info"><p>{character.category}</p><Heading className="character-card-title"><Link href={href}>{name}</Link></Heading>{host && <p className="character-team-note">Образ основателя Дмитрия Морозова. Программу проводит команда.</p>}{character.availability === "check" && <span className="availability-note">Доступность уточняйте</span>}</div>
@@ -57,7 +58,7 @@ export function OfferingCard({ offering, shortDescription, includeSound = false,
   const photo = transformer ? characterImage(offering.slug) : undefined;
   const groupCard = includeSound || groupSoundOptional;
   return <article className={`offering-card ${transformer ? "transformer-card" : ""} ${groupCard ? "group-offering-card" : ""}`}>
-    {photo ? <Link href={offeringUrl(offering.kind, offering.slug)} className="offering-photo"><Image sizes="(max-width: 600px) 50vw, (max-width: 900px) 50vw, 400px" src={photo} alt={offering.name} loading={aboveFold ? "eager" : "lazy"} fetchPriority={aboveFold ? "high" : undefined} width="600" height="450" /></Link> : <span className="service-symbol"><Sparkles size={28} /></span>}
+    {photo ? <Link href={offeringUrl(offering.kind, offering.slug)} className="offering-photo" aria-label={`Посмотреть программу: ${offering.name}`}><Image sizes="(max-width: 600px) 50vw, (max-width: 900px) 50vw, 400px" src={photo} alt={archivePhotoDescription(photo, offering.name)} loading={aboveFold ? "eager" : "lazy"} fetchPriority={aboveFold ? "high" : undefined} width="600" height="450" /></Link> : <span className="service-symbol"><Sparkles size={28} /></span>}
     <div className="offering-card-body"><span className="eyebrow">{transformer ? `Два героя в программе · ${offering.duration_is_approximate ? "≈ " : ""}${duration(offering.duration_minutes)}` : `${offering.duration_is_approximate ? "≈ " : ""}${duration(offering.duration_minutes)}`}</span><h3><Link href={offeringUrl(offering.kind, offering.slug)}>{offering.name}</Link></h3><p>{shortDescription ?? (offering.description || "Формат подберём под площадку и гостей.")}</p>{groupCard && <p className="offering-group-sound">{includeSound ? "Комплект мощного звука с двумя микрофонами — в цене." : "Два героя уже входят в цену. Комплект мощного звука с двумя микрофонами оплачивается отдельно — рекомендуем добавить его, если детей больше 30."}</p>}
       <div className="offering-card-bottom"><strong>{price ? rubles(price) : "Цену уточним"}{includeSound && <small>за программу со звуком</small>}</strong>{!groupCard && <Link className="round-link" href={offeringUrl(offering.kind, offering.slug)} aria-label={`Подробнее: ${offering.name}`}><ArrowUpRight size={22} /></Link>}</div>
       {catalogDateInquiry && <ChooseButton offering={offering.slug} catalogDateInquiry={catalogDateInquiry} className="button outline offering-date-inquiry" ariaLabel={`Уточнить свободную дату: ${offering.name}`}>Уточнить свободную дату</ChooseButton>}
