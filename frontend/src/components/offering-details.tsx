@@ -2,6 +2,7 @@ import Image from "next/image";
 import { Clock3, ShieldCheck, Users } from "lucide-react";
 import { Offering, basePrice, duration, rubles } from "@/lib/types";
 import { characterImage, serviceImage } from "@/lib/images";
+import { archivePhotoDescription } from "@/lib/archive-photo-descriptions";
 import { ChooseButton } from "./choose-button";
 import { ProgramExtras } from "./program-extras";
 import { NewYearFormats } from "./new-year-formats";
@@ -14,6 +15,11 @@ export function OfferingDetails({ offering, allOfferings, occasion }: { offering
   const transformer = offering.kind === "transformer";
   const bumblebeeOrOptimus = transformer && (offering.slug === "bumblebee" || offering.slug === "optimus-prime");
   const price = basePrice(offering);
+  const twoHeroTariff = bumblebeeOrOptimus && offering.included_performers === 2
+    ? offering.duration_minutes && !offering.duration_is_approximate
+      ? `за ${duration(offering.duration_minutes)} с обоими героями`
+      : "за программу с обоими героями"
+    : undefined;
   const extra = offering.kind === "extra" ? extraContent[offering.slug] : undefined;
   const image = transformer ? characterImage(offering.slug) : offering.kind === "seasonal" ? characterImage("new-year-duo") : extra?.image || serviceImage(offering.slug);
   const addon = offering.prices.find(p => p.context === "with_animation");
@@ -23,10 +29,10 @@ export function OfferingDetails({ offering, allOfferings, occasion }: { offering
     <NewYearFormats offering={offering} />
   </div>;
   return <div className={`container detail-layout ${!image ? "detail-layout-single" : ""}`}>
-    {image ? <div className={`detail-photo photo-mode ${offering.slug === "pinata" ? "pinata-cover" : ""} service-detail-photo`}><Image loading={transformer ? "eager" : undefined} fetchPriority={transformer ? "high" : undefined} sizes="(max-width: 900px) 100vw, 600px" src={image} alt={offering.name} width="600" height={transformer ? 700 : 400} /></div> : null}
+    {image ? <div className={`detail-photo photo-mode ${offering.slug === "pinata" ? "pinata-cover" : ""} service-detail-photo`}><Image loading={transformer ? "eager" : undefined} fetchPriority={transformer ? "high" : undefined} sizes="(max-width: 900px) 100vw, 600px" src={image} alt={archivePhotoDescription(image, offering.name)} width="600" height={transformer ? 700 : 400} /></div> : null}
     <div className="detail-copy"><span className="eyebrow">{transformer ? "Два героя. Один большой праздник." : "Давайте выберем вашу программу"}</span><h2>{transformer ? "Большой герой + второй герой на выбор" : offering.name}</h2><p>{extra?.description || offering.description || "Подберём формат под вашу площадку и гостей."}</p>
       {extra && <><p className="detail-requirements">{extra.note}</p></>}<div className="detail-badges">{offering.duration_minutes && <span className="small-badge"><Clock3 size={14} />{offering.duration_is_approximate ? "Около " : ""}{duration(offering.duration_minutes)}</span>}{transformer && <span className="small-badge"><Users size={14} />{offering.included_performers} {offering.included_performers === 1 ? "аниматор" : "участника команды"}</span>}</div>
-      {price && offering.kind !== "seasonal" ? <div className="detail-price">{rubles(price)}<small>{extra ? offering.duration_minutes ? `за ${duration(offering.duration_minutes)}` : "к стоимости программы" : "за программу"}</small></div> : offering.kind !== "seasonal" && <div className="detail-price">Цену уточним</div>}
+      {price && offering.kind !== "seasonal" ? <div className="detail-price">{rubles(price)}{twoHeroTariff && " "}<small>{twoHeroTariff ?? (extra ? offering.duration_minutes ? `за ${duration(offering.duration_minutes)}` : "к стоимости программы" : "за программу")}</small></div> : offering.kind !== "seasonal" && <div className="detail-price">Цену уточним</div>}
       {bumblebeeOrOptimus && <p>Трансформеров чаще приглашают на праздники детей примерно от 4 до 10 лет. Игры подбираем по возрасту детей и месту праздника.</p>}
       {transformer && <ChooseButton offering={offering.slug}>Хочу эту программу</ChooseButton>}
       <div className="detail-tariffs">{addon && <div><span>Добавить к анимации</span><strong>+ {rubles(addon.amount_rub)}</strong></div>}{offering.prices.filter(p => p.context === "second_performer").map(p => <div key={p.code}><span>Добавить второго аниматора</span><strong>+ {rubles(p.amount_rub)}</strong></div>)}

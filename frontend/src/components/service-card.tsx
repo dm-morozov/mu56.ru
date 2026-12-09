@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Offering, basePrice, duration, rubles } from "@/lib/types";
 import { characterImage, serviceImage } from "@/lib/images";
+import { archivePhotoDescription } from "@/lib/archive-photo-descriptions";
 import { ChooseButton } from "./choose-button";
 
 export function ServiceCard({ offering, transformers = [] }: { offering: Offering; transformers?: Offering[] }) {
@@ -16,7 +17,7 @@ export function ServiceCard({ offering, transformers = [] }: { offering: Offerin
   const description = transformer ? "Бамблби, Оптимус Прайм или Железный человек приезжают со вторым героем на выбор. Час игр, общения и фотографий с двумя героями на вашей площадке. Подберём пару под интересы ребёнка." : offering.description;
   const selection = { offering: "animation", addons: addon ? [offering.slug] : undefined };
   const action = seasonal ? "Выбрать поздравление" : transformer ? "Выбрать большого героя" : offering.slug === "sound" ? "Добавить звук к анимации" : offering.slug === "photographer" ? "Добавить фотосъёмку" : "Выбрать персонажа";
-  const image = photo && <Image src={photo} alt={name} width={640} height={430} sizes="(max-width: 700px) 100vw, (max-width: 1000px) 50vw, 33vw" />;
+  const image = photo && <Image src={photo} alt={archivePhotoDescription(photo, name)} width={640} height={430} sizes="(max-width: 700px) 100vw, (max-width: 1000px) 50vw, 33vw" />;
   return <article className={`show-card service-card service-card-${offering.slug}${href ? " service-card-browse" : ""}`}>
     {href ? <Link href={href} className="show-visual" aria-label={action}>{image}</Link> : <ChooseButton {...selection} className="show-visual service-visual">{image}<span className="sr-only">{action}</span></ChooseButton>}
     <div className="show-card-copy">

@@ -38,3 +38,18 @@
   align-items: center;
   min-height: 44px;
 }
+
+.watchDetails {
+  max-width: 62ch;
+  margin-top: 24px;
+}
+
+.watchDetails h2 {
+  font-size: clamp(22px, 3vw, 26px);
+}
+
+.watchDetails p {
+  margin-top: 8px;
+  color: var(--muted);
+  line-height: 1.6;
+}

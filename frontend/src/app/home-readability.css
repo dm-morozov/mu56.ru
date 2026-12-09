@@ -1,0 +1,14 @@
+@media (max-width: 600px) {
+  .home-page .hero-copy > .eyebrow {
+    font-size: 12px;
+    line-height: 1.5;
+    letter-spacing: .3px;
+  }
+
+  .home-page .hero-actions .text-link {
+    min-height: 44px;
+    padding-block: 10px;
+    font-size: 12px;
+    line-height: 1.5;
+  }
+}
