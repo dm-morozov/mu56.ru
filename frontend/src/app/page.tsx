@@ -10,7 +10,7 @@ import { SeasonalOffer } from "@/components/seasonal-offer";
 import { OccasionCards } from "@/components/occasion-cards";
 import { ChooseButton } from "@/components/choose-button";
 import { basePrice, rubles } from "@/lib/types";
-import { absoluteUrl, siteOpenGraph, website } from "@/lib/seo";
+import { absoluteUrl, characterCanonical, siteOpenGraph, website } from "@/lib/seo";
 import { StructuredData } from "@/components/structured-data";
 
 import { getReviews, getArticles } from "@/lib/editorial";
@@ -29,6 +29,7 @@ export default async function Home() {
   const bumblebee = offerings.find(item => item.slug === "bumblebee");
   const featuredPackages = ["full-party", "sweet-vibe", "ice-breath"].flatMap(slug => offerings.filter(item => item.slug === slug));
   const featuredCharacters = ["spider-man", "tiktok", "captain-america", "chase"].flatMap(slug => characters.filter(item => item.slug === slug));
+  const leonardo = characters.find(character => character.slug === "ninja-turtle");
   return <main id="main" className="home-page">
     <StructuredData data={website} />
     <section className="hero container">
@@ -37,7 +38,23 @@ export default async function Home() {
     </section>
     <div className="benefit-strip container"><span><MapPin size={20} /> Праздник там, где удобно вам</span><span><Heart size={20} /> Подход к детям от 2 до 16 лет</span><span><BadgeCheck size={20} /> Реальные костюмы на фотографиях</span></div>
     <section className="section container" id="transformers"><div className="section-head"><div><span className="eyebrow">Супергеройский масштаб</span><h2>Они большие.<br />Эмоции — <em>ещё больше.</em></h2></div><p>Трансформер и второй супергерой в одной программе. Игры, знакомства и фотографии, которые захочется пересматривать.</p></div><div className="offering-grid">{offerings.filter(item => item.kind === "transformer").map(item => <OfferingCard key={item.slug} offering={item} shortDescription={homeTransformerDescriptions[item.slug]} />)}</div><div className="section-note"><ShieldCheck size={19} /><span>Можно провести дома: заранее проверим потолки, проходы и свободное место.</span><Link href="/transformers">Сравнить программы с трансформерами <ArrowRight size={17} /></Link></div></section>
-    <section className="section container"><div className="section-head"><div><span className="eyebrow">Кто сегодня придёт в гости?</span><h2>Любимый герой.<br /><em>Лично. На празднике.</em></h2></div><div><p>Аниматоры на день рождения в Оренбурге: супергерои, персонажи мультфильмов и игр. Найдём того, кого ваш ребёнок мечтает встретить.</p><div className="home-character-links"><Link href="/animators" className="text-link">Анимация: цена и программа <ArrowUpRight size={18} /></Link></div></div></div><div className="character-grid home-characters">{featuredCharacters.map((character, index) => <CharacterCard key={character.slug} character={character} index={index} />)}</div><div className="home-character-catalog"><Link href="/characters" className="button orange">Весь каталог персонажей <ArrowUpRight size={20} aria-hidden="true" /></Link></div><div className="character-callout"><p>Сложно выбрать? Расскажите, чем увлекается ребёнок.</p><ChooseButton className="button outline">Помогите выбрать героя</ChooseButton></div></section>
+    <section className="section container">
+      <div className="section-head">
+        <div><span className="eyebrow">Кто сегодня придёт в гости?</span><h2>Любимый герой.<br /><em>Лично. На празднике.</em></h2></div>
+        <div>
+          <p>Аниматоры на день рождения в Оренбурге: супергерои, персонажи мультфильмов и игр. Найдём того, кого ваш ребёнок мечтает встретить.</p>
+          <div className="home-character-links">
+            <Link href="/animators" className="text-link">Анимация: цена и программа <ArrowUpRight size={18} /></Link>
+            {leonardo && <Link href={characterCanonical(leonardo.slug)} className="text-link">
+              Черепашка-ниндзя Леонардо <ArrowUpRight size={18} aria-hidden="true" />
+            </Link>}
+          </div>
+        </div>
+      </div>
+      <div className="character-grid home-characters">{featuredCharacters.map((character, index) => <CharacterCard key={character.slug} character={character} index={index} />)}</div>
+      <div className="home-character-catalog"><Link href="/characters" className="button orange">Весь каталог персонажей <ArrowUpRight size={20} aria-hidden="true" /></Link></div>
+      <div className="character-callout"><p>Сложно выбрать? Расскажите, чем увлекается ребёнок.</p><ChooseButton className="button outline">Помогите выбрать героя</ChooseButton></div>
+    </section>
     <SeasonalOffer offering={offerings.find(item => item.slug === "new-year")} />
     <section className="packages-section"><div className="container section"><div className="section-head"><div><span className="eyebrow">Больше праздника, меньше хлопот</span><h2>Один пакет.<br /><em>Много «вау!»</em></h2></div><div><p>Уже собрали героя и шоу в готовые программы. Выбирайте по настроению, времени и бюджету.</p><Link className="text-link" href="/packages">Все 5 пакетов <ArrowUpRight size={18} /></Link></div></div><div className="package-grid">{featuredPackages.map(item => <PackageCard offerings={offerings} key={item.slug} offering={item} featured={item.slug === "full-party"} />)}</div><p className="package-footnote">Музыка после программы играет, пока команда собирает оборудование. На этом этапе ведущие уже не проводят игры.</p></div></section>
     <section className="section container"><div className="section-head"><div><span className="eyebrow">Праздник объединяет</span><h2>Для всей группы.<br /><em>Для каждого ребёнка.</em></h2></div><p>Детский сад, выпускной или большое событие — найдём формат для вашей компании.</p></div><OccasionCards /></section>

@@ -19,7 +19,10 @@ type Props = { params: Promise<{ occasion: string }> };
 export async function generateMetadata({ params }: Props) {
   const { occasion } = await params, item = getOccasion(occasion);
   if (!item) notFound();
-  return pageMetadata(`${item.title} в Оренбурге`, item.description, `/holidays/${item.slug}`);
+  const title = item.slug === "graduation"
+    ? "Выпускной в детском саду и начальной школе в Оренбурге"
+    : `${item.title} в Оренбурге`;
+  return pageMetadata(title, item.description, `/holidays/${item.slug}`);
 }
 export default async function OccasionPage({ params }: Props) {
   const { occasion } = await params, item = getOccasion(occasion);
