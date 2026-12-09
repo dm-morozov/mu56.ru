@@ -31,6 +31,13 @@
   line-gap-override: 0%;
 }
 
+@media (max-width: 900px) {
+  .animation-hero-copy > p,
+  .animation-tariff {
+    font-family: system-ui, sans-serif;
+  }
+}
+
 @media (max-width: 430px) {
   .animation-hero h1 {
     min-block-size: 4lh;
@@ -38,6 +45,10 @@
 
   .animation-hero-transformer {
     min-block-size: calc(2lh + 6px);
+  }
+
+  .animation-hero .hero-actions .button {
+    font-family: system-ui, sans-serif;
   }
 }
 

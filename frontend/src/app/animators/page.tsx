@@ -46,7 +46,13 @@ export default async function AnimatorsPage() {
         <p>Пригласите аниматора на день рождения ребёнка. Приедем к вам домой, в кафе или детский сад в Оренбурге. Герой познакомится с гостями и проведёт игры и задания по возрасту.</p>
         <div className="animation-tariff"><strong>{price ? rubles(price) : "Стоимость уточним"}</strong><span>{duration(animation.duration_minutes)} · {animation.included_performers === 1 ? "один аниматор" : `${animation.included_performers} аниматора`} · герой на выбор</span></div>
         <div className="hero-actions"><ChooseButton offering={animation.slug}>Обсудить праздник</ChooseButton><Link href="/characters" className="button outline">Выбрать героя</Link></div>
-        {bumblebee && <p className="animation-hero-transformer"><Link href="/transformers/bumblebee" className="text-link">Большой Бамблби со вторым героем{bumblebeePrice ? ` — ${rubles(bumblebeePrice)}` : ""}{bumblebee.duration_minutes ? ` · ${duration(bumblebee.duration_minutes)}` : ""} →</Link></p>}
+        {bumblebee && <p className="animation-hero-transformer">
+          <Link href="/transformers/bumblebee" className="text-link">
+            Большой Бамблби со вторым героем{bumblebeePrice ? ` — ${rubles(bumblebeePrice)}` : ""}
+            {bumblebee.duration_minutes ? ` · ${duration(bumblebee.duration_minutes).replaceAll(" ", "\u00a0")}` : ""}
+            {"\u00a0→"}
+          </Link>
+        </p>}
         <p className="animation-venue">Также выезжаем в школы, детские студии и на открытые площадки. Стоимость дороги в удалённые районы согласуем по адресу.</p>
       </div>
       <div className="animation-hero-photo">

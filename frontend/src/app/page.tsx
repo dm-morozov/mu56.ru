@@ -1,4 +1,5 @@
 import Image from "next/image";
+import "./home-readability.css";
 import { HomeHeroImage } from "@/components/home-hero-image";
 import { MessengerLinks } from "@/components/messenger-links";
 import Link from "next/link";
@@ -28,7 +29,7 @@ export default async function Home() {
   const bumblebee = offerings.find(item => item.slug === "bumblebee");
   const featuredPackages = ["full-party", "sweet-vibe", "ice-breath"].flatMap(slug => offerings.filter(item => item.slug === slug));
   const featuredCharacters = ["spider-man", "tiktok", "captain-america", "chase"].flatMap(slug => characters.filter(item => item.slug === slug));
-  return <main id="main">
+  return <main id="main" className="home-page">
     <StructuredData data={website} />
     <section className="hero container">
       <div className="hero-copy"><span className="eyebrow"><span className="tiny-star">✳</span> Аниматоры и шоу в Оренбурге</span><h1>Праздник,<br />который дети<br /><span>не забудут.</span></h1><p>Любимые герои, настоящие трансформеры<br className="desktop-break" /> и шоу, от которых горят глаза.<br className="desktop-break" /> Приедем и устроим всё на вашей площадке.</p><div className="hero-actions"><ChooseButton>Помогите выбрать праздник</ChooseButton><Link className="text-link" href="#transformers">Смотреть программы <ArrowUpRight size={18} /></Link></div><div className="hero-messengers"><span>Удобнее написать?</span><MessengerLinks /></div><div className="hero-guarantee"><span><ShieldCheck size={21} /></span><div><strong>Оплата после праздника</strong><p>Не понравится — можете не платить.</p></div></div></div>
