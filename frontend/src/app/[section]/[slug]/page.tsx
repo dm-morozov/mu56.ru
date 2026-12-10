@@ -23,7 +23,7 @@ export default async function DetailPage({ params, searchParams }: { params: Pro
   const requestedOccasion = typeof query.occasion === "string" ? getOccasion(query.occasion) : undefined;
   const occasion = item.kind === "package" && requestedOccasion?.programs.some(program => program === item.slug) ? requestedOccasion : undefined;
   const isTransformer = item.kind === "transformer";
-  const intro = isTransformer && (slug === "bumblebee" || slug === "optimus-prime")
+  const intro = isTransformer
     ? offeringSearchDescription(item)
     : "Выберите состав праздника и обсудите с нами дату и площадку.";
   return <main id="main">

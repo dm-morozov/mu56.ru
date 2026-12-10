@@ -9,6 +9,13 @@ export type BookingCatalog = {
   offerings: (Omit<Offering, "characters"> & { characterSlugs: string[] })[];
 };
 
+export function canChooseTransformerCompanion(offering: Offering, slug: string): boolean {
+  return offering.kind === "transformer" &&
+    offering.availability !== "unavailable" &&
+    offering.included_performers === 2 &&
+    offering.characters.some(hero => hero.slug === slug && hero.availability !== "unavailable");
+}
+
 // Reused by the /characters server-to-client boundary. Never fabricate empty
 // descriptions/photos to make a summary look like a full detail-page character.
 export function characterSummary({ slug, name, category, availability }: Character): CharacterSummary {

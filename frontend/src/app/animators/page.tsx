@@ -5,7 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getOfferings } from "@/lib/catalog";
-import { basePrice, duration, rubles } from "@/lib/types";
+import { basePrice, duration, rubles, type Offering } from "@/lib/types";
 import { absoluteUrl, pageMetadata, serviceSchema } from "@/lib/seo";
 import { characterImage } from "@/lib/images";
 import { CharacterCard, PackageCard } from "@/components/cards";
@@ -15,16 +15,34 @@ import { StructuredData } from "@/components/structured-data";
 import { AnimationPlanning } from "@/components/animation-planning";
 import { PartyReview } from "@/components/party-review";
 
-const description = "Выездные аниматоры на день рождения и детский праздник в Оренбурге. Любимые персонажи, игры по возрасту, реальные фотографии и пакеты с шоу. Оплата после праздника.";
-export const metadata = {
-  ...pageMetadata("Аниматоры на день рождения в Оренбурге", description, "/animators"),
-  openGraph: { ...pageMetadata("Аниматоры на день рождения в Оренбурге", description, "/animators").openGraph,
-    images: [{ url: absoluteUrl("/media/animation-spider-man-hug.webp"), alt: "Аниматор Человек-паук — Мир Улыбок" }] },
-};
+const title = "Аниматоры с выездом на день рождения в Оренбурге";
+const programmeDescription = "Приедем домой, в кафе или детский сад. Игры по возрасту, герой на выбор.";
+const description = `${title}. ${programmeDescription}`;
+
+function findAnimation(offerings: Offering[]) {
+  return offerings.find(item => item.kind === "animation" && item.slug === "animation");
+}
+
+export async function generateMetadata() {
+  const animation = findAnimation(await getOfferings());
+  const price = animation ? basePrice(animation) : undefined;
+  const tariff = animation && price && animation.duration_minutes &&
+    !animation.duration_is_approximate && animation.availability !== "unavailable"
+    ? `Базовая программа — ${rubles(price)} за ${duration(animation.duration_minutes)}${animation.included_performers === 1 ? " с одним аниматором" : ""}. `
+    : "";
+  const metadata = pageMetadata(title, `${title}. ${tariff}${programmeDescription}`, "/animators");
+  return {
+    ...metadata,
+    openGraph: {
+      ...metadata.openGraph,
+      images: [{ url: absoluteUrl("/media/animation-spider-man-hug.webp"), alt: "Аниматор Человек-паук — Мир Улыбок" }],
+    },
+  };
+}
 
 export default async function AnimatorsPage() {
   const offerings = await getOfferings();
-  const animation = offerings.find(item => item.kind === "animation" && item.slug === "animation");
+  const animation = findAnimation(offerings);
   if (!animation) notFound();
   const price = basePrice(animation);
   const transformerPairs = offerings.filter(item =>
@@ -47,8 +65,8 @@ export default async function AnimatorsPage() {
       <div className="animation-hero-copy">
         <Breadcrumbs current={{ label: "Аниматоры", href: "/animators" }} />
         <span className="eyebrow">Любимый герой. Настоящие впечатления.</span>
-        <h1>Аниматоры на детский праздник <em>в Оренбурге</em></h1>
-        <p>Пригласите аниматора на день рождения ребёнка. Приедем к вам домой, в кафе или детский сад в Оренбурге. Герой познакомится с гостями и проведёт игры и задания по возрасту.</p>
+        <h1>Аниматоры с выездом <em>в Оренбурге</em></h1>
+        <p>Приедем на день рождения ребёнка домой, в кафе или детский сад. Герой познакомится с гостями и проведёт игры и задания по возрасту.</p>
         <div className="animation-tariff"><strong>{price ? rubles(price) : "Стоимость уточним"}</strong><span>{duration(animation.duration_minutes)} · {animation.included_performers === 1 ? "один аниматор" : `${animation.included_performers} аниматора`} · герой на выбор</span></div>
         <div className="hero-actions"><ChooseButton offering={animation.slug}>Обсудить праздник</ChooseButton><Link href="/characters" className="button outline">Выбрать героя</Link></div>
         {bumblebee && <p className="animation-hero-transformer">
@@ -67,7 +85,11 @@ export default async function AnimatorsPage() {
     </section></div>
 
     <div className="animation-program-band"><section className="container animation-program" aria-labelledby="animation-program-title">
-      <div className="section-head"><div><span className="eyebrow">У каждого праздника свой темп</span><h2 id="animation-program-title">Что входит в <em>базовую программу</em></h2></div><p>Работаем с детьми от 2 до 16 лет. Образ, сложность заданий и темп подбираем по возрасту и интересам вашей компании.</p></div>
+      <div className="section-head"><div><span className="eyebrow">У каждого праздника свой темп</span><h2 id="animation-program-title">Что входит в <em>базовую программу</em></h2></div>
+        <p>Работаем с детьми от 2 до 16 лет. Образ, сложность заданий и темп подбираем по возрасту и интересам вашей компании. Малыш может сначала понаблюдать за героем рядом с родителем.{" "}
+          <Link className="text-link" href="/articles/animatsiya-po-vozrastu">Игры для малышей и школьников →</Link>
+        </p>
+      </div>
       <div className="animation-steps"><article><span>01</span><h3>Знакомимся</h3><p>Помогаем освоиться рядом с героем. Если ребёнок стесняется, начинаем спокойно и не заставляем участвовать.</p></article><article><span>02</span><h3>Играем вместе</h3><p>Тематические задания, игры с реквизитом и танцы под музыку. Подбираем игры по реакции детей и возможностям площадки.</p></article><article><span>03</span><h3>Поздравляем и фотографируемся</h3><p>Герой поздравляет именинника. Оставляем время, чтобы вы могли сфотографировать детей с героем. Профессионального фотографа можно обсудить отдельно.</p></article></div>
     </section></div>
 
