@@ -12,13 +12,19 @@ const searchTitles: Record<string, string> = {
   "foam-party": "Аниматор и пенная вечеринка — Запеним все!!!",
 };
 
+const transformerNames: Record<string, string> = {
+  bumblebee: "Бамблби",
+  "optimus-prime": "Оптимус Прайм",
+  "iron-man": "Железный человек",
+};
+
 export function offeringSearchTitle(item: Offering): string {
   return searchTitles[item.slug] || `${item.name} на праздник`;
 }
 
 export function offeringSearchDescription(item: Offering): string {
-  if (item.kind === "transformer" && (item.slug === "bumblebee" || item.slug === "optimus-prime")) {
-    const hero = item.slug === "bumblebee" ? "Бамблби" : "Оптимус Прайм";
+  const hero = item.kind === "transformer" ? transformerNames[item.slug] : undefined;
+  if (hero) {
     const price = basePrice(item);
     const length = item.duration_minutes
       ? `${item.duration_is_approximate ? "около " : ""}${duration(item.duration_minutes)}`

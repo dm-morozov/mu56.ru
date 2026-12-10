@@ -33,7 +33,7 @@ export default async function Home() {
   return <main id="main" className="home-page">
     <StructuredData data={website} />
     <section className="hero container">
-      <div className="hero-copy"><span className="eyebrow"><span className="tiny-star">✳</span> Аниматоры и шоу в Оренбурге</span><h1>Праздник,<br />который дети<br /><span>не забудут.</span></h1><p>Любимые герои, настоящие трансформеры<br className="desktop-break" /> и шоу, от которых горят глаза.<br className="desktop-break" /> Приедем и устроим всё на вашей площадке.</p><div className="hero-actions"><ChooseButton>Помогите выбрать праздник</ChooseButton><Link className="text-link" href="#transformers">Смотреть программы <ArrowUpRight size={18} /></Link></div><div className="hero-messengers"><span>Удобнее написать?</span><MessengerLinks /></div><div className="hero-guarantee"><span><ShieldCheck size={21} /></span><div><strong>Оплата после праздника</strong><p>Не понравится — можете не платить.</p></div></div></div>
+      <div className="hero-copy"><span className="eyebrow"><span className="tiny-star">✳</span> Аниматоры и шоу в Оренбурге</span><h1>Праздник,<br />который дети<br /><span>не забудут.</span></h1><p>Любимые герои, настоящие трансформеры<br className="desktop-break" /> и шоу, от которых горят глаза.<br className="desktop-break" /> Приедем и устроим всё на вашей площадке.</p><div className="hero-actions"><ChooseButton>Помогите выбрать праздник</ChooseButton><Link className="text-link" href="/transformers">Трансформеры и цены <ArrowUpRight size={18} aria-hidden="true" /></Link></div><div className="hero-messengers"><span>Удобнее написать?</span><MessengerLinks /></div><div className="hero-guarantee"><span><ShieldCheck size={21} /></span><div><strong>Оплата после праздника</strong><p>Не понравится — можете не платить.</p></div></div></div>
       <div className="hero-art"><span className="hero-spark" aria-hidden="true">✳</span><div className="hero-photo"><HomeHeroImage /><div className="photo-label"><i /> Вот ради этих глаз — всё и затеваем</div></div><div className="hero-sticker"><span>Осторожно:</span><strong>будет<br />восторг!</strong><Sparkles size={19} /></div><Link href={bumblebee ? "/transformers/bumblebee" : "/transformers"} className="hero-offer"><div><span>Бамблби + супергерой</span><strong>{bumblebee && basePrice(bumblebee) ? rubles(basePrice(bumblebee)!) : "Уточнить цену"} <small>/ 1 час</small></strong></div><span className="offer-arrow"><ArrowUpRight size={24} /></span></Link></div>
     </section>
     <div className="benefit-strip container"><span><MapPin size={20} /> Праздник там, где удобно вам</span><span><Heart size={20} /> Подход к детям от 2 до 16 лет</span><span><BadgeCheck size={20} /> Реальные костюмы на фотографиях</span></div>
@@ -44,7 +44,7 @@ export default async function Home() {
         <div>
           <p>Аниматоры на день рождения в Оренбурге: супергерои, персонажи мультфильмов и игр. Найдём того, кого ваш ребёнок мечтает встретить.</p>
           <div className="home-character-links">
-            <Link href="/animators" className="text-link">Анимация: цена и программа <ArrowUpRight size={18} /></Link>
+            <Link href="/animators" className="text-link">Аниматоры с выездом <ArrowUpRight size={18} /></Link>
             {leonardo && <Link href={characterCanonical(leonardo.slug)} className="text-link">
               Черепашка-ниндзя Леонардо <ArrowUpRight size={18} aria-hidden="true" />
             </Link>}
