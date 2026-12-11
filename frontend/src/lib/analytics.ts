@@ -87,6 +87,16 @@ export function trackContactClick(link: HTMLAnchorElement): boolean {
   }
   return track("contact_click", params);
 }
+export function trackTransformersCatalogEntry(link: HTMLAnchorElement): void {
+  const entry = link.dataset.transformersCatalogEntry;
+  if (entry !== "home_hero" && entry !== "home_programs") return;
+  if (!analyticsAllowed() || window.location.pathname !== "/") return;
+  if (link.origin !== window.location.origin || link.pathname !== "/transformers") return;
+  try {
+    window.ym?.(METRIKA_ID, "params", { transformers_catalog_entry: entry });
+  } catch { /* Analytics must not block navigation. */ }
+}
+
 export function analyticsAllowed(): boolean {
   try { return window.location.hostname === "mu56.ru" && localStorage.getItem(ANALYTICS_CHOICE) === "accepted" && window.mu56AnalyticsReady === true; } catch { return false; }
 }

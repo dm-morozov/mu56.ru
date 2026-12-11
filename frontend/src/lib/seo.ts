@@ -1,5 +1,5 @@
 import type { Character, Offering } from "./types";
-import { businessProfiles, contacts } from "./contacts";
+import { businessProfiles, contactHours, contacts } from "./contacts";
 import { transformerFilm } from "./transformer-film";
 
 export const siteOrigin = new URL(process.env.SITE_URL || "https://mu56.ru").origin;
@@ -37,11 +37,32 @@ export function pageMetadata(title: string, description: string, path: string) {
   const searchTitle = `${title}${title.includes("Оренбург") ? "" : " в Оренбурге"} | Мир Улыбок`;
   return { title: { absolute: searchTitle }, description: shortDescription(description), alternates: { canonical: path }, openGraph: { title: searchTitle, description: shortDescription(description), url: absoluteUrl(path), type: "website" as const, locale: "ru_RU", siteName: "Мир Улыбок", images: [socialPreviewImage] } };
 }
+const businessPhone = "+79033922229";
+
 export const organization = {
   "@context": "https://schema.org", "@type": "Organization", "@id": absoluteUrl("/#organization"),
-  name: "Мир Улыбок", url: absoluteUrl("/"), telephone: "+79033922229",
+  name: "Мир Улыбок", url: absoluteUrl("/"), telephone: businessPhone,
+  contactPoint: {
+    "@type": "ContactPoint",
+    telephone: businessPhone,
+    contactType: "организация детских праздников",
+    hoursAvailable: {
+      "@type": "OpeningHoursSpecification",
+      dayOfWeek: [
+        "https://schema.org/Monday",
+        "https://schema.org/Tuesday",
+        "https://schema.org/Wednesday",
+        "https://schema.org/Thursday",
+        "https://schema.org/Friday",
+        "https://schema.org/Saturday",
+        "https://schema.org/Sunday",
+      ],
+      ...contactHours,
+    },
+  },
   logo: absoluteUrl("/media/logo-kite.svg"), areaServed: { "@type": "City", name: "Оренбург" },
   sameAs: [...Object.values(contacts), ...businessProfiles.map(({ href }) => href)],
+  description: "Студия детских праздников в Оренбурге. Выездные аниматоры, шоу трансформеров и программы для дней рождения.",
 };
 export const website = {
   "@context": "https://schema.org", "@type": "WebSite", "@id": absoluteUrl("/#website"),
