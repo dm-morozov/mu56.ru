@@ -2,7 +2,7 @@ import { PageIntro } from "@/components/page-intro";
 import Image from "next/image";
 import Link from "next/link";
 import { ChooseButton } from "@/components/choose-button";
-import { businessProfiles, messengers, socialProfiles } from "@/lib/contacts";
+import { businessProfiles, contactHours, messengers, socialProfiles } from "@/lib/contacts";
 export const metadata = { title: "Контакты", description: "Свяжитесь с «Миром Улыбок» в Оренбурге: телефон, Telegram и MAX. Обсудим дату, выезд, персонажей и программу детского праздника.", alternates: { canonical: "/contacts" } };
 export default function ContactsPage() {
   return <main id="main">
@@ -18,7 +18,7 @@ export default function ContactsPage() {
               <a className="contact-number" href="tel:+79033922229">+7 903 392-22-29</a>
             </div>
           </div>
-          <p><strong>На связи ежедневно, 10:00–20:00.</strong><br />Время по Оренбургу, без выходных.</p>
+          <p><strong>{`На связи ежедневно, ${contactHours.opens}–${contactHours.closes}.`}</strong><br />Время по Оренбургу, без выходных.</p>
           <div className="contact-channels">{messengers.map(item => <a key={item.name} className="button outline" href={item.href} target="_blank" rel="noopener noreferrer">Написать в {item.name} ↗</a>)}</div>
           <h2 className="contact-social-title">Больше наших праздников</h2>
           <div className="contact-channels">{socialProfiles.map(item => <a key={item.name} className="text-link" href={item.href} target="_blank" rel="noopener noreferrer">{item.name} ↗</a>)}</div>

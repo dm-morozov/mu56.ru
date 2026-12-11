@@ -2,7 +2,7 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
-import { ANALYTICS_CHOICE, METRIKA_ID, analyticsPageUrl, safePath, track, trackContactClick } from "@/lib/analytics";
+import { ANALYTICS_CHOICE, METRIKA_ID, analyticsPageUrl, safePath, track, trackContactClick, trackTransformersCatalogEntry } from "@/lib/analytics";
 import { useSelection } from "./store-provider";
 import styles from "./analytics-notice.module.css";
 
@@ -104,7 +104,10 @@ export function SiteAnalytics({ enabled }: { enabled: boolean }) {
       const media = target?.closest<HTMLElement>("[data-analytics-media]");
       if (media) track("media_interact", { media: media.dataset.analyticsMedia || "gallery", action: media.dataset.analyticsAction || "open" });
       const link = target?.closest<HTMLAnchorElement>("a[href]");
-      if (link) trackContactClick(link);
+      if (link) {
+        trackContactClick(link);
+        trackTransformersCatalogEntry(link);
+      }
     }
     function video(event: Event) { if (event.target instanceof HTMLVideoElement) track("media_interact", { media: "video", action: event.type === "ended" ? "complete" : "play" }); }
     document.addEventListener("click", click); document.addEventListener("play", video, true); document.addEventListener("ended", video, true);

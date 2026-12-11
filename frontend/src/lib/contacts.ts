@@ -7,6 +7,7 @@ export const contacts = {
 };
 export const messengers = [{ name: "Telegram", href: contacts.telegram }, { name: "MAX", href: contacts.max }];
 export const socialProfiles = [{ name: "ВКонтакте", href: contacts.vk }, { name: "Instagram", href: contacts.instagram }];
+export const contactHours = { opens: "10:00", closes: "20:00" };
 export const yandexMapsProfile = "https://yandex.ru/maps/org/mir_ulybok/170646325221/";
 export const businessProfiles = [
   { name: "Яндекс Карты", href: yandexMapsProfile },
