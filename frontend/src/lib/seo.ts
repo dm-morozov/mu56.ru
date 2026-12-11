@@ -1,4 +1,4 @@
-import type { Character, Offering } from "./types";
+import type { Character, Offering, Price } from "./types";
 import { businessProfiles, contactHours, contacts } from "./contacts";
 import { transformerFilm } from "./transformer-film";
 
@@ -68,11 +68,31 @@ export const website = {
   "@context": "https://schema.org", "@type": "WebSite", "@id": absoluteUrl("/#website"),
   name: organization.name, url: absoluteUrl("/"),
 };
+
+export function serviceOffer(item: Offering, tariff: Price, url: string) {
+  const price = { price: tariff.amount_rub, priceCurrency: "RUB" };
+  const offer = { "@type": "Offer", ...price, url };
+  const minutes = item.duration_minutes;
+  const isAnimation = item.kind === "animation" || item.kind === "transformer";
+  if (!isAnimation || item.duration_is_approximate || !minutes || minutes < 0 ||
+      (tariff.duration_minutes != null && tariff.duration_minutes !== minutes)) {
+    return offer;
+  }
+  return {
+    ...offer,
+    priceSpecification: {
+      "@type": "UnitPriceSpecification",
+      ...price,
+      referenceQuantity: { "@type": "QuantitativeValue", value: minutes, unitCode: "MIN" },
+    },
+  };
+}
+
 export function serviceSchema(item: Offering, description: string) {
-  const path = servicePath(item.kind, item.slug);
+  const url = absoluteUrl(servicePath(item.kind, item.slug));
   return { "@context": "https://schema.org", "@type": "Service", name: item.name, description,
-    url: absoluteUrl(path), provider: { "@id": absoluteUrl("/#organization") }, areaServed: { "@type": "City", name: "Оренбург" },
-    offers: item.prices.filter(p => p.context === "base" && p.amount_rub > 0).map(p => ({ "@type": "Offer", name: p.label, price: p.amount_rub, priceCurrency: "RUB", url: absoluteUrl(path) })),
+    url, provider: { "@id": absoluteUrl("/#organization") }, areaServed: { "@type": "City", name: "Оренбург" },
+    offers: item.prices.filter(p => p.context === "base" && p.amount_rub > 0).map(p => ({ ...serviceOffer(item, p, url), name: p.label })),
   };
 }
 export function sitemapEntries(characters: Character[], offerings: Offering[], articles: {slug: string}[]) {
