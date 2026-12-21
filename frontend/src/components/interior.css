@@ -109,3 +109,17 @@
 .new-year-intro h2 em{color:var(--orange-ink)}
 .new-year-group h3 em{color:var(--orange-ink)}
 .new-year-slots .button:hover,.new-year-slots .button:focus-visible{background:#f2ede3;color:var(--navy)}
+
+.travel-details summary {
+  padding-block: 12px;
+  color: var(--orange-ink);
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.travel-details p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.6;
+}

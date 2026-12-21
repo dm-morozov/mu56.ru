@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ChooseButton } from "@/components/choose-button";
 import { businessProfiles, contactHours, messengers, socialProfiles } from "@/lib/contacts";
+import { travelAgreement, travelCost, travelHref } from "@/lib/travel";
 export const metadata = { title: "Контакты", description: "Свяжитесь с «Миром Улыбок» в Оренбурге: телефон, Telegram и MAX. Обсудим дату, выезд, персонажей и программу детского праздника.", alternates: { canonical: "/contacts" } };
 export default function ContactsPage() {
   return <main id="main">
@@ -22,7 +23,9 @@ export default function ContactsPage() {
           <div className="contact-channels">{messengers.map(item => <a key={item.name} className="button outline" href={item.href} target="_blank" rel="noopener noreferrer">Написать в {item.name} ↗</a>)}</div>
           <h2 className="contact-social-title">Больше наших праздников</h2>
           <div className="contact-channels">{socialProfiles.map(item => <a key={item.name} className="text-link" href={item.href} target="_blank" rel="noopener noreferrer">{item.name} ↗</a>)}</div>
-          <p className="contact-travel">Работаем на выезде: дома, в кафе, детском саду, школе или на улице. Условия площадки и стоимость дороги для удалённых районов согласуем отдельно.</p>
+          <h2 className="contact-social-title">Выезд по Оренбургу и области</h2>
+          <p className="contact-travel">Приезжаем домой, в кафе, детский сад, школу или на дачу. {travelAgreement} {travelCost}</p>
+          <p><Link className="text-link" href={travelHref}>Как договориться о выезде в посёлок или СНТ →</Link></p>
           <h2 className="contact-social-title">Профили «Мира Улыбок»</h2>
           <div className="contact-channels">{businessProfiles.map(item => <a key={item.name} className="text-link" href={item.href} target="_blank" rel="noopener noreferrer">{item.name} ↗</a>)}</div>
           <h2 className="contact-social-title">Праздники на Ульянова, 81</h2>

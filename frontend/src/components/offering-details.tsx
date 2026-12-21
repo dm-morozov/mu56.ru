@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { TravelDetails } from "./travel-details";
 import { Clock3, ShieldCheck, Users } from "lucide-react";
 import { Offering, basePrice, duration, rubles } from "@/lib/types";
 import { characterImage, serviceImage } from "@/lib/images";
@@ -52,6 +53,7 @@ export function OfferingDetails({ offering, allOfferings, occasion }: { offering
       {offering.kind === "show" && <><ChooseButton offering="animation" addons={[offering.slug]}>Добавить к анимации</ChooseButton><p className="muted">Шоу продлевает программу. Анимация оплачивается отдельно — состав и итог покажем в заявке.</p></>}
       {addonOnly && <p className="muted">Доступно только вместе с нашей программой праздника.</p>}
       {!transformer && <ChooseButton offering={addonOnly ? "animation" : offering.slug} addons={addonOnly ? [offering.slug] : undefined} className={offering.kind === "show" ? "button outline" : "button orange"}>{extra?.action || (addonOnly ? "Добавить к программе" : offering.kind === "show" ? "Заказать только шоу" : "Хочу эту программу")}</ChooseButton>}<p className="detail-terms"><ShieldCheck size={15} /> Оплата после праздника. Не понравится — можете не платить.<br />Удалённый выезд оплачивается отдельно, стоимость уточним по адресу.</p>
+      {transformer && <TravelDetails />}
     </div>
       {transformer && <section className="transformer-extras" aria-labelledby="transformer-extras-title" data-nosnippet="">
         <div className="section-head"><div><span className="eyebrow">Праздник с продолжением</span><h2 id="transformer-extras-title">Добавьте празднику <em>впечатлений</em></h2></div><p>После встречи с героями оба аниматора переоденутся и проведут шоу. Выберите добавку — продолжим в конструкторе.</p></div>

@@ -1,7 +1,8 @@
 import "./program-questions.css";
 import Link from "next/link";
+import { travelAgreement, travelCost, travelHref } from "@/lib/travel";
 
-type Question = { title: string; answer: string; link?: { href: string; label: string } };
+type Question = { title: string; answer: string; link?: { href: string; label: string }; catalogOnly?: boolean };
 
 const relatedPages = {
   transformers: [{ href: "/characters", label: "Посмотреть второго героя →" }],
@@ -24,6 +25,12 @@ const questions: Record<"transformers" | "packages" | "new-year", Question[]> = 
       title: "Можно пригласить трансформера в квартиру?",
       answer: "Да. Для помещения нужны потолки от 2,30 м. Размер дверей не критичен. Проходы и свободное место для игр обсудим заранее. Если сомневаетесь, что хватит места, пришлите фото площадки и сообщите высоту потолка.",
       link: { href: "/articles/transformer-doma#section-2", label: "Как проверить квартиру перед приездом робота" },
+    },
+    {
+      title: "Можно заказать трансформера за город?",
+      catalogOnly: true,
+      answer: `Да. ${travelAgreement} Для праздника на даче обсудим подъезд к дому, место для игр и погоду. ${travelCost}`,
+      link: { href: travelHref, label: "Что указать для выезда в посёлок или СНТ" },
     },
     {
       title: "Где провести праздник, если у нас нет своей площадки?",
@@ -49,11 +56,11 @@ const questions: Record<"transformers" | "packages" | "new-year", Question[]> = 
   ],
 };
 
-export function ProgramQuestions({ program }: { program: keyof typeof questions }) {
+export function ProgramQuestions({ program, inCatalog = false }: { program: keyof typeof questions; inCatalog?: boolean }) {
   const titleId = `${program}-questions-title`;
   return <section className="container program-questions" aria-labelledby={titleId}>
     <div><span className="eyebrow">Перед выбором программы</span><h2 id={titleId}>Ответы на ваши вопросы</h2></div>
-    <div className="faq-list">{questions[program].map(question => <details key={question.title}>
+    <div className="faq-list">{questions[program].filter(question => inCatalog || !question.catalogOnly).map(question => <details key={question.title}>
       <summary>{question.title}<span aria-hidden="true">+</span></summary>
       <p>{question.answer}{question.link && <> <Link href={question.link.href} className="text-link">{question.link.label}</Link></>}</p>
     </details>)}<div className="program-questions-links">{relatedPages[program].map(link => <Link key={link.href} href={link.href} className="text-link">{link.label}</Link>)}</div></div>
