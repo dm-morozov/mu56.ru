@@ -1,6 +1,7 @@
 import type { Character, Offering, Price } from "./types";
 import { businessProfiles, contactHours, contacts } from "./contacts";
 import { transformerFilm } from "./transformer-film";
+import { serviceAreas } from "./travel";
 
 export const siteOrigin = new URL(process.env.SITE_URL || "https://mu56.ru").origin;
 export const indexingEnabled = process.env.SITE_INDEXING_ENABLED === "true";
@@ -60,7 +61,7 @@ export const organization = {
       ...contactHours,
     },
   },
-  logo: absoluteUrl("/media/logo-kite.svg"), areaServed: { "@type": "City", name: "Оренбург" },
+  logo: absoluteUrl("/media/logo-kite.svg"), areaServed: serviceAreas,
   sameAs: [...Object.values(contacts), ...businessProfiles.map(({ href }) => href)],
   description: "Студия детских праздников в Оренбурге. Выездные аниматоры, шоу трансформеров и программы для дней рождения.",
 };
@@ -91,7 +92,7 @@ export function serviceOffer(item: Offering, tariff: Price, url: string) {
 export function serviceSchema(item: Offering, description: string) {
   const url = absoluteUrl(servicePath(item.kind, item.slug));
   return { "@context": "https://schema.org", "@type": "Service", name: item.name, description,
-    url, provider: { "@id": absoluteUrl("/#organization") }, areaServed: { "@type": "City", name: "Оренбург" },
+    url, provider: { "@id": absoluteUrl("/#organization") }, areaServed: serviceAreas,
     offers: item.prices.filter(p => p.context === "base" && p.amount_rub > 0).map(p => ({ ...serviceOffer(item, p, url), name: p.label })),
   };
 }

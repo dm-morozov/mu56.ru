@@ -14,9 +14,10 @@ import { CharacterGallery } from "@/components/character-gallery";
 import { StructuredData } from "@/components/structured-data";
 import { AnimationPlanning } from "@/components/animation-planning";
 import { PartyReview } from "@/components/party-review";
+import { travelCost, travelDistance } from "@/lib/travel";
 
 const title = "Аниматоры с выездом на день рождения в Оренбурге";
-const programmeDescription = "Приедем домой, в кафе или детский сад. Игры по возрасту, герой на выбор.";
+const programmeDescription = `Приедем домой, в кафе или в сад. Выезд по области ${travelDistance} согласуем заранее.`;
 const description = `${title}. ${programmeDescription}`;
 
 function findAnimation(offerings: Offering[]) {
@@ -28,7 +29,7 @@ export async function generateMetadata() {
   const price = animation ? basePrice(animation) : undefined;
   const tariff = animation && price && animation.duration_minutes &&
     !animation.duration_is_approximate && animation.availability !== "unavailable"
-    ? `Базовая программа — ${rubles(price)} за ${duration(animation.duration_minutes)}${animation.included_performers === 1 ? " с одним аниматором" : ""}. `
+    ? `${animation.included_performers === 1 ? "Один аниматор" : "Базовая программа"} — ${rubles(price)} за ${duration(animation.duration_minutes)}. `
     : "";
   const metadata = pageMetadata(title, `${title}. ${tariff}${programmeDescription}`, "/animators");
   return {
@@ -76,7 +77,7 @@ export default async function AnimatorsPage() {
             {"\u00a0→"}
           </Link>
         </p>}
-        <p className="animation-venue">Также выезжаем в школы, детские студии и на открытые площадки. Стоимость дороги в удалённые районы согласуем по адресу.</p>
+        <p className="animation-venue">{travelCost} <Link href="#vyezd" className="text-link">Куда выезжаем и что указать в заявке →</Link></p>
       </div>
       <div className="animation-hero-photo">
         <Image src={leadPhoto?.url || characterImage("spider-man")!} alt={leadPhoto?.alt || "Аниматор Человек-паук"} width={1800} height={1200} sizes="(max-width: 680px) 100vw, 50vw" preload />

@@ -37,5 +37,5 @@ export default async function SectionPage({ params }: { params: Promise<{ sectio
     />
   ))}</div>{info.kind === "package" && <PackageComparison packages={offerings} />}</section>
     {section === "transformers" && <><TransformerVideo /><PartyReview storyKey="yard-party" /></>}
-    {(section === "transformers" || section === "packages") && <ProgramQuestions program={section} />}</main>;
+    {(section === "transformers" || section === "packages") && <ProgramQuestions program={section} inCatalog />}</main>;
 }

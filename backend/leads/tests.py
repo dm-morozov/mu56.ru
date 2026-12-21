@@ -57,7 +57,8 @@ class PublicAPITests(TestCase):
         self.assertEqual(self.client.get("/api/v1/animation-quote/?offering=animation&addons=silver").status_code, 400)
 
     def test_new_year_selected_format_preserves_duration_and_price(self):
-        payload = {**self.payload, "offering": "new-year", "character": None, "addons": [], "tariff_code": "minutes-50"}
+        payload = {**self.payload, "offering": "new-year", "character": None, "addons": [],
+                   "tariff_code": "minutes-50", "event_time": "12:00"}
         self.assertEqual(self.submit(payload).status_code, 201)
         lead = Lead.objects.latest("created_at")
         self.assertEqual(lead.selection_snapshot["selected_tariff"], {"code": "minutes-50", "duration_minutes": 50, "amount_rub": 6000})
@@ -70,8 +71,11 @@ class PublicAPITests(TestCase):
         self.assertIn("50 минут", notification_payload(lead, 123456)["text"])
 
     def test_new_year_rejects_retired_format_and_prices_group_show(self):
-        payload = {**self.payload, "offering": "new-year", "character": None, "tariff_code": "minutes-45"}
-        self.assertEqual(self.submit(payload).status_code, 400)
+        payload = {**self.payload, "offering": "new-year", "character": None,
+                   "tariff_code": "minutes-45", "event_time": "12:00"}
+        rejected = self.submit(payload)
+        self.assertEqual(rejected.status_code, 400)
+        self.assertIn("tariff_code", rejected.json())
         payload["tariff_code"] = "group-with-sound"
         self.assertEqual(self.submit(payload).status_code, 201)
         lead = Lead.objects.latest("created_at")

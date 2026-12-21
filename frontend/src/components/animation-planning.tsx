@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ChooseButton } from "./choose-button";
+import { travelAgreement, travelCost } from "@/lib/travel";
 import "./animation-planning.css";
 
 const venues = [
@@ -17,8 +18,8 @@ const venues = [
     links: [{ href: "/packages#compare", text: "Сравнить программы с шоу" }],
   },
   {
-    title: "В саду, на улице или для большой группы",
-    text: "Для праздника на улице обсудим погоду, а для большой компании — число детей, ведущих и звук. Стоимость дороги рассчитываем по адресу.",
+    title: "В детском саду, школе или на улице",
+    text: "Для праздника на улице обсудим погоду, а для большой компании — число детей, ведущих и звук.",
     links: [
       { href: "/holidays/kindergarten", text: "День рождения в детском саду" },
       { href: "/holidays/large-events", text: "Праздники для групп" },
@@ -38,6 +39,18 @@ export function AnimationPlanning() {
         </div>
       </article>)}
     </div>
-    <div className="animation-booking"><div><h3>Как договориться о празднике</h3><ol><li><strong>Расскажите о вашей компании.</strong> Дата, время, адрес, возраст и примерное число детей. Героя можно выбрать вместе с нами.</li><li><strong>Согласуем программу и расчёт.</strong> Проверим свободную команду и костюм, уточним шоу, звук и стоимость дороги.</li><li><strong>Подтвердим договорённость.</strong> Заявка запускает обсуждение, а дату бронируем после согласования. Оплата — после праздника.</li></ol></div><ChooseButton offering="animation">Обсудить дату и площадку</ChooseButton></div>
+    <div className="animation-booking" id="vyezd">
+      <div>
+        <h3>Как заказать аниматора за город?</h3>
+        <p>{travelAgreement} Приезжаем в Ростоши, Экодолье, Нежинку и Пригородный.
+          Для праздника в Саракташе или Чёрном Отроге проверим время в пути.</p>
+        <ol>
+          <li><strong>В поле «Пожелания»</strong> напишите посёлок или название СНТ и ориентир у въезда.</li>
+          <li><strong>Уточните дату и время,</strong> возраст и число детей. Для трансформера в доме нужен потолок от 2,30 м.</li>
+          <li><strong>Проверим, свободен ли герой.</strong> {travelCost} Оплата после праздника.</li>
+        </ol>
+      </div>
+      <ChooseButton offering="animation">Обсудить выезд и дату</ChooseButton>
+    </div>
   </section>;
 }
